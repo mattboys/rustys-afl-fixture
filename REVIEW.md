@@ -1,0 +1,11 @@
+# Specification review
+
+The supplied season has independent contradictions. Resolve them with the fixture owner before generating a schedule.
+
+* **Round 6** (01, 06) requires nine games plus North Melbourne and one of Brisbane/Sydney on bye, or 20 team events. Nine Victorian placeholders/named participants plus North consume all Victorian clubs. Essendon–Melbourne at Adelaide Oval also conflicts with the MCG rule.
+* **Locked grounds** (03, 05–07) give St. Kilda the MCG in R3 despite its Docklands-only listing. Confirm any exception explicitly.
+* **Geelong–Essendon** (02, 06) is scheduled at Geelong's direction in R13 and R22, then reversed in R23. This violates A10, A11 and A12.
+* **Double-ups** (03–04) count distinct opponents. GWS lists Sydney twice without a conditional. Tasmania has four distinct opponents and a single TBD cell. Bracket E contains three teams, so each has two bracket-mates. Confirm whether remaining places are free solver choices or supply reciprocal assignments.
+* **Calendar** (01, 05–06) has no dates, no round sections for 19–21, 25 or 27 and only byes in 26. Nine standard broadcasts cannot all be compulsory every week (243 vs 228). Specify the active slots, replacements, dates including Monday/Tuesday, and whether restricted/unlabelled times can move. R10 Monday Brisbane–Gold Coast to R11 Sunday is tight enough that actual dates matter. Summary counts are unreliable (North has two listed byes, Richmond no identified bye despite one reported).
+* **Interpretations** (02, 05, 07) need decisions on A4 opponent vs ground, MCG priority in both directions vs only Carlton/Essendon hosting, and how same-day Docklands-primary sharing applies to neutral venues. Confirm preference scoring across byes and counts vs proportions. A maximum three-game streak applies to both sides across byes under 02 and 07. A11 uses round difference as in the dashboard.
+* **Browser audit** checks frequencies without mandatory opponents, omits base locks, WA patterns, restricted lists, trip boundaries, sharing and some exact venue counts. It checks only Away streaks, misses Gather Home treatment in A4 and can mask known failures on partial inputs. Its missing-date fallback can conflate different days. Use Python for the full report. Finals remain outside scope.
