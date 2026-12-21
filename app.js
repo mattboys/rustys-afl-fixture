@@ -241,7 +241,7 @@ function renderRules() {
   $("#rule-list").innerHTML = groups.map(group => {
     const rules = shown.filter(rule => rule.type === group.type);
     if (!rules.length) return "";
-    return `<section class="rule-group ${group.type === "preferential" ? "rule-group-preferential" : ""}"><div class="rule-group-head"><h2>${group.title}</h2><span>${group.note} / ${rules.length}</span></div>${rules.map(rule => `<article class="rule-row"><span class="rule-id">${rule.id}</span><h3>${escapeHTML(rule.title)}</h3><p>${escapeHTML(rule.text)}</p><span class="rule-family">${escapeHTML(rule.category.toUpperCase())}</span></article>`).join("")}</section>`;
+    return `<section class="rule-group ${group.type === "preferential" ? "rule-group-preferential" : ""}"><div class="rule-group-head"><h2>${group.title}</h2><span>${group.note} / ${rules.length}</span></div>${rules.map(rule => `<article class="rule-row"><span class="rule-id">${rule.id}</span><h3>${escapeHTML(rule.title)}</h3><p>${escapeHTML(rule.text)}<br><a class="discuss" href="decisions/?topic=${rule.id.toLowerCase()}">Discuss ${rule.id} →</a></p><span class="rule-family">${escapeHTML(rule.category.toUpperCase())}</span></article>`).join("")}</section>`;
   }).join("") || `<p class="rule-group-empty">No rules match this search.</p>`;
 }
 
@@ -368,6 +368,7 @@ function renderRound(round) {
     const byeNote = round === 26 ? "The source documents Fremantle and West Coast as byes in Round 26." : "No match or bye rows are supplied for this round in the base-fixture document.";
     content.innerHTML = `<div class="round-gap"><span class="gap-round">${round.toString().padStart(2, "0")}</span><div><strong>${isGap ? "No fixture data supplied" : "No round section in source"}</strong><p>${byeNote}</p>${isGap ? `<a href="docs/06-base-fixture.md" target="_blank" rel="noreferrer">Open base-fixture source ↗</a>` : ""}</div></div>`;
   }
+  content.insertAdjacentHTML("beforeend", `<a class="discuss" href="decisions/?topic=round-${round}">Discuss Round ${round} →</a>`);
 }
 
 function renderRoundPicker() {

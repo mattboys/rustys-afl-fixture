@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#132f29" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Decisions · Fixture Lab</title>
+    <link rel="stylesheet" href="board.css" />
+    <script type="module" src="board.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="../">← Fixture Lab</a><a href="./">Decisions</a
+        ><span id="identity"></span>
+      </nav>
+    </header>
+    <main>
+      <div id="message" role="status"></div>
+      <div id="content">Loading questions…</div>
+      <section id="access"></section>
+      <footer>
+        Only Matt and Rusty can read the discussion. Questions and fixture facts
+        are public.
+      </footer>
+    </main>
+  </body>
+</html>
