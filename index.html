@@ -70,8 +70,8 @@
 
         <div class="notice notice-warn">
           <div class="notice-symbol">!</div>
-          <div><strong>Input is not yet solver-complete</strong><p>Rounds 19–21, 25 and 27 have no supplied fixture rows; conditional opponents and match dates are also unresolved. This lab makes those gaps explicit and will not label an unfinished schedule valid.</p></div>
-          <button class="text-button" data-go="solver">Inspect the model <span>→</span></button>
+          <div><strong>The current fixture is infeasible</strong><p>Round 6 needs 20 team places for 19 clubs. Geelong and Essendon meet three times. Two venue assignments also conflict with the rules. No valid season has been generated.</p></div>
+          <button class="text-button" data-blockers>Review blockers <span>→</span></button>
         </div>
 
         <div class="section-heading">
@@ -176,7 +176,7 @@
         <div class="matchup-key"><span><b class="key-dot regular"></b> Regular rivalry</span><span><b class="key-dot assigned"></b> Bracket-assigned</span><span><b class="key-dot conditional"></b> Conditional / unresolved</span></div>
         <label class="inline-search matchup-search"><span>⌕</span><input id="matchup-search" type="search" placeholder="Filter by team or opponent"></label>
         <div class="table-scroll"><table class="data-table matchup-table"><thead><tr><th>CLUB</th><th>REGULAR <small>FIXED RIVALRIES</small></th><th>ASSIGNED <small>SAME BRACKET</small></th><th>CONDITIONAL <small>NEEDS RESOLUTION</small></th></tr></thead><tbody id="matchup-body"></tbody></table></div>
-        <div class="notice notice-warn compact-notice"><div class="notice-symbol">!</div><div><strong>One documented double-up list does not resolve to six unique opponents</strong><p>Greater Western Sydney lists Sydney as both Regular and Assigned and has no conditional opponent listed. The documented categories therefore identify only five unique opponents. The algorithm must flag this instead of double-counting a club.</p></div></div>
+        <div class="notice notice-warn compact-notice"><div class="notice-symbol">!</div><div><strong>11 clubs still need double-up opponents</strong><p>GWS lists Sydney twice and has five distinct opponents. Tasmania has four. Across all clubs, 12 open places require six reciprocal pairings.</p></div></div>
         <div class="section-heading"><div><span class="eyebrow">PAIRING DEFINITIONS</span><h2>How the six are formed</h2></div></div>
         <div class="definition-rows">
           <div><span class="definition-mark regular-mark">R</span><strong>Regular</strong><p>Fixed rivalry match-ups played twice regardless of ladder position.</p></div>
@@ -202,22 +202,23 @@
         <div class="page-heading">
           <div class="eyebrow"><span class="eyebrow-rule"></span> 06 / THE METHOD</div>
           <h1 id="solver-title">Algorithm lab</h1>
-          <p>A hard-constraint model is the right tool for this problem. The browser auditor below checks a candidate; the model blueprint shows how a complete solver should construct one.</p>
+          <p>Review the season inputs, explore the scheduling constraints or check a candidate locally. The Python solver runs separately from this site.</p>
         </div>
-        <div class="solver-status"><span class="solver-status-icon">!</span><div><strong>Full fixture generation is blocked by source data</strong><p>Missing rounds, unresolved opponent assignments, and absent calendar dates mean a solver cannot determine a complete valid fixture from the supplied inputs alone.</p></div><span class="solver-status-label">INPUT REQUIRED</span></div>
+        <div class="solver-status"><span class="solver-status-icon">!</span><div><strong>No valid season fits the supplied assignments</strong><p>Seven conflicts rule out the current fixture before search. Correct those first, then resolve the missing calendar and policy decisions.</p></div><span class="solver-status-label">INFEASIBLE</span></div>
         <div class="solver-tabs" role="tablist" aria-label="Algorithm lab sections">
-          <button class="solver-tab active" data-solver-tab="model" role="tab" aria-selected="true">Model design</button>
+          <button class="solver-tab active" data-solver-tab="gaps" role="tab" aria-selected="true">Blockers &amp; decisions</button>
+          <button class="solver-tab" data-solver-tab="model" role="tab" aria-selected="false">Model design</button>
           <button class="solver-tab" data-solver-tab="audit" role="tab" aria-selected="false">Audit a schedule</button>
-          <button class="solver-tab" data-solver-tab="gaps" role="tab" aria-selected="false">Input gaps</button>
+
         </div>
-        <div class="solver-panel active" id="solver-model" role="tabpanel">
-          <div class="model-intro"><span class="eyebrow">PROPOSED EXACT METHOD</span><h2>Constraint programming with lexicographic optimisation</h2><p>Use a CP-SAT solver such as OR-Tools. First find a schedule satisfying every absolute rule. Only then optimise the preferential rules and, as a final tie-break, minimise changes to mutable base assignments.</p></div>
+        <div class="solver-panel" id="solver-model" role="tabpanel" hidden>
+          <div class="model-intro"><span class="eyebrow">OR-TOOLS CP-SAT</span><h2>How the solver builds a season</h2><p>First check for contradictions and missing inputs. Only a complete specification proceeds to search. Every candidate must satisfy all hard constraints.</p></div>
           <div class="model-steps">
             <article><span class="step-no">01</span><div><h3>Freeze the input</h3><p>Represent each supplied slot, bye, venue and broadcast assignment. Lock immutable rows; preserve NOT LOCKED pairings while allowing their documented time or venue changes. Treat restricted-opponent lists as exhaustive domains.</p></div></article>
-            <article><span class="step-no">02</span><div><h3>Define decision variables</h3><p><code>x[t,o,r]</code> selects an unordered opponent pair in round <code>r</code>; <code>h[t,o,r]</code> chooses who hosts; <code>v[g,s]</code> assigns venue/time slot <code>s</code> to game <code>g</code>; <code>b[t,r]</code> records a bye.</p></div></article>
+            <article><span class="step-no">02</span><div><h3>Assign each broadcast</h3><p>Choose exactly one eligible home club, visitor and ground per active slot. Each club must play once or have a bye in every round.</p></div></article>
             <article><span class="step-no">03</span><div><h3>Add hard constraints</h3><p>One match or bye per team-round; 24 matches, 12 Home, 12 Away, 3 Byes; six double-up opponents and twelve single-up opponents; home/away orientation, bye windows, streaks, rematch spacing, venue eligibility and same-day ground capacity.</p></div></article>
-            <article><span class="step-no">04</span><div><h3>Optimise in order</h3><p>Keep all A-rules hard. Maximise P1 pair balance first, then P2 interstate Home/Away alternation. Use the fewest edits to allowed base fields as a deterministic tie-break, never relaxing a hard rule to improve a preference.</p></div></article>
-            <article><span class="step-no">05</span><div><h3>Independently audit</h3><p>Run every rule over the final emitted schedule, including dates and venue/day collisions. Report each failure with team, round and source rule; never convert an unknown input into a pass.</p></div></article>
+            <article><span class="step-no">04</span><div><h3>Optimise in order</h3><p>Maximise P1 pair balance. Fix that score only when proven optimal, then maximise P2 alternation. A time limit may leave a feasible schedule without proof of optimality.</p></div></article>
+            <article><span class="step-no">05</span><div><h3>Revalidate the export</h3><p>Run every rule over the final emitted schedule, including dates and venue/day collisions. Report each failure with team, round and source rule; never convert an unknown input into a pass.</p></div></article>
           </div>
           <div class="model-math">
             <div class="model-math-head"><span class="eyebrow">FORMAL SHAPE</span><span class="mono-tag">CP-SAT / 0-1 VARIABLES</span></div>
@@ -228,11 +229,11 @@
 
 For every unordered pair {t,o}:
   sum_r game[{t,o},r] in {1, 2}
-  exactly 6 pairs have count 2; exactly 12 have count 1
+  per team, 6 opponents occur twice and 12 occur once
   if count = 2: host orientation is opposite; rounds differ by >= 5
 
 Hard constraints: A1-A14
-Objective: lexicographically maximize (P1, P2, -mutable_base_changes)</code></pre>
+Objective: lexicographically maximize (P1, P2)</code></pre>
           </div>
           <div class="notice notice-neutral"><div class="notice-symbol">i</div><div><strong>Why CP-SAT, not a greedy fill?</strong><p>Assignments interact globally: choosing an opponent consumes two teams' round capacity, changes both travel streaks, and may force a venue or rematch elsewhere. A greedy local choice can dead-end late; constraint propagation exposes contradictions early and supports explainable infeasibility checks.</p></div></div>
         </div>
@@ -260,16 +261,21 @@ Objective: lexicographically maximize (P1, P2, -mutable_base_changes)</code></pr
           </div>
           <div class="audit-results" id="audit-results" aria-live="polite"><div class="audit-empty"><span>RUN</span><p>Audit results will appear here, grouped by rule.</p></div></div>
         </div>
-        <div class="solver-panel" id="solver-gaps" role="tabpanel" hidden>
-          <div class="section-heading"><div><span class="eyebrow">BLOCKERS BEFORE SOLVE</span><h2>Known input gaps</h2></div><span class="coverage-count">5 CATEGORIES</span></div>
-          <div class="gap-list">
-            <article><b>01</b><div><strong>Missing fixture rounds</strong><p>The base fixture has no game rows for Rounds 19–21, 25 or 27, although it is described as complete. Slots/byes for those rounds are unknown.</p></div><span>BLOCKING</span></article>
-            <article><b>02</b><div><strong>Conditional opponents remain TBD</strong><p>Several clubs have no named Conditional opponent. Greater Western Sydney lists Sydney in both Regular and Assigned and shows no Conditional opponent, leaving only five unique double-up opponents.</p></div><span>BLOCKING</span></article>
-            <article><b>03</b><div><strong>No calendar dates</strong><p>A13 requires at least five full days off between games. Rounds alone do not determine the date difference, especially where round-specific scheduling spans unusual weekdays.</p></div><span>BLOCKING</span></article>
-            <article><b>04</b><div><strong>Venue and slot details absent</strong><p>Some rows have TBD venues or broadcast slots, Round 24 has an unset West Coast venue, and the date/time calendar needed to check same-day ground use is incomplete.</p></div><span>BLOCKING</span></article>
-            <article><b>05</b><div><strong>Rule details need formal interpretation</strong><p>Rules A3–A6 combine game streaks, byes and location. Before production solve, confirm edge semantics for non-consecutive rounds and whether pair balancing P1 is maximised as a count or weighted preference.</p></div><span>CONFIRM</span></article>
-          </div>
-          <div class="gap-callout"><strong>Next concrete input</strong><p>Complete the round-by-round slot/byes table, resolve the conditional opponent matrix, and assign calendar dates. The auditor can then distinguish a real infeasibility from a merely incomplete input.</p><button class="quiet-button" data-go="source">Review the source docs <span>→</span></button></div>
+        <div class="solver-panel active" id="solver-gaps" role="tabpanel">
+<div class="section-heading"><div><span class="eyebrow">7 CONFLICTS · 4 ASSIGNMENTS</span><h2>Where the fixture breaks</h2></div></div><div class="gap-list"><article><b>01</b><div><strong>Gather Round needs one more club than exists</strong><p>Nine matches use 18 clubs. North Melbourne and one of Brisbane or Sydney must also rest, bringing the total to 20. Six Victorian placeholders plus Carlton, Collingwood, Essendon and Melbourne already use all ten Victorian clubs before North’s bye. Reconcile both the match list and byes.</p></div><span>R6 · GRID</span></article>
+<article><b>02</b><div><strong>Geelong and Essendon play three times</strong><p>Geelong hosts in rounds 13 and 22, then Essendon hosts in round 23. That exceeds two meetings, repeats the host and leaves a one-round gap where five are required. Revise the fixed or restricted assignments.</p></div><span>A10–A12</span></article>
+<article><b>03</b><div><strong>St. Kilda hosts at an unlisted ground</strong><p>Round 3 locks St. Kilda against Collingwood at the MCG. St. Kilda has only Docklands Stadium listed. Correct the assignment or document an exception.</p></div><span>R3 · VENUE</span></article>
+<article><b>04</b><div><strong>Essendon and Melbourne need incompatible grounds</strong><p>Essendon must host Melbourne at the MCG. Their Gather Round row specifies Adelaide Oval and all games that round must be in South Australia. Resolve the priority or change the pairing.</p></div><span>R6 · VENUE</span></article>
+</div><div class="section-heading"><div><span class="eyebrow">18 OPEN ITEMS · 11 CLUBS, 6 POLICIES, 1 CALENDAR</span><h2>Decisions still needed</h2></div></div><div class="gap-list"><article><b>01</b><div><strong>Publish a dated broadcast calendar</strong><p>Rounds 19–21, 25 and 27 have no game rows. Round 26 supplies only byes. Nine standard slots every week would give 243 games instead of 228. Identify the active slots, special weekday replacements and dates for five full rest days and same-day ground checks.</p></div><span>A13–A14</span></article>
+<article><b>02</b><div><strong>Confirm the remaining double-ups</strong><p>Adelaide, Brisbane, Carlton, Collingwood, Essendon, GWS, Richmond, St. Kilda, Sydney and West Coast each need one opponent. Tasmania needs two. GWS counts Sydney in two categories. Bracket E has only two other clubs per member. Supply reciprocal pairings or authorise the solver to choose.</p></div><span>A10</span></article>
+<article><b>03</b><div><strong>Define travel and venue priority</strong><p>Does A4 follow the opponent’s state or the ground? Does the MCG rule apply in both directions or only when Carlton or Essendon hosts? Confirm whether Docklands sharing conditions apply at neutral Gather grounds.</p></div><span>A4 · GROUNDS</span></article>
+<article><b>04</b><div><strong>Confirm slot flexibility and bye counts</strong><p>LOCKED rows stay fixed. NOT LOCKED preserves the pairing and home side. Confirm whether restricted and unlabelled times can move. North has two explicit byes but one reported. Richmond has one reported without a round. Round 24 leaves West Coast’s ground blank.</p></div><span>BASE FIXTURE</span></article>
+<article><b>05</b><div><strong>Confirm how preferences score</strong><p>The implemented option counts rounds where both same-state partners play opposite roles, then counts interstate alternations in adjacent playing weeks. Confirm counts versus proportions and treatment across byes.</p></div><span>P1 → P2</span></article>
+</div><div class="gap-callout"><strong>Explore the constraints</strong><p>Each club plays 12 home and 12 away games with three byes. The 82 base rows, WA sequences, exhaustive opponent lists, venue quotas and travel conditions apply alongside A1–A14. Finals are outside scope.</p>
+<div class="review-links"><button data-go="rules">14 rules + 2 preferences</button><button data-go="fixture">Round assignments</button><button data-go="teams">19 clubs</button><button data-go="matchups">Opponents</button><button data-go="venues">Grounds</button><button data-go="source">7 source documents</button></div></div>
+<div class="gap-callout"><strong>Validation and solver evidence</strong><p>19 automated tests passed on the reviewed implementation. The solver proved both preference scores on fictional four-club fixtures. A full AFL season remains untested. Browser checks omit mandatory opponents, locks, travel boundaries and some venue obligations. Use the Python validator for the full report.</p>
+<p>Infeasible means a contradiction is proven. Incomplete means information is missing. Unknown means search ended without proof or a candidate. Feasible means the candidate passed validation. Check the exported proof flags for optimality.</p>
+<div class="review-links"><a href="season.json" download>Season JSON ↓</a><a href="blockers.json" download>Blocker report ↓</a><a href="REVIEW.md">Specification review</a><a href="https://github.com/mattboys/rustys-afl-fixture/blob/5cf346b/README.md">Python commands</a><a href="https://github.com/mattboys/rustys-afl-fixture/pull/1">Solver PR #1</a></div></div>
         </div>
       </section>
 

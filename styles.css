@@ -432,3 +432,11 @@ code, pre { font-family: var(--mono); }
 #fixture-export summary { cursor: pointer; font-weight: 600; color: var(--green); }
 #fixture-export p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 8px 0; }
 #fixture-export span { color: var(--muted); }
+
+.solver-tabs { flex-wrap: wrap; row-gap: 0; }
+#solver-gaps .gap-list article strong, #solver-gaps .gap-callout strong { font-size: 15px; }
+#solver-gaps .gap-list article p, #solver-gaps .gap-callout p { font-size: 14px; line-height: 1.6; }
+#solver-gaps .gap-list article > span { font-size: 10px; color: #93432c; }
+#solver-gaps .section-heading { margin-top: 26px; }
+.review-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 14px; }
+.review-links > * { padding: 0; background: transparent; border: none; font: 600 13px var(--sans); color: var(--green); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

@@ -765,3 +765,9 @@ function init() {
 }
 
 init();
+function openBlockers() {
+  navigate("solver");
+  setSolverTab("gaps");
+}
+$("[data-blockers]").addEventListener("click", openBlockers);
+if (location.hash === "#blockers") openBlockers();
