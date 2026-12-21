@@ -424,3 +424,11 @@ code, pre { font-family: var(--mono); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+.export-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px; background: var(--white); border: 1px solid var(--line); margin-bottom: 16px; font-weight: 600; }
+.export-picker input { max-width: 100%; font-size: 13px; }
+#fixture-export:not(:empty) { background: var(--white); border-left: 4px solid var(--green); padding: 16px 20px; max-height: 55vh; overflow: auto; margin-bottom: 22px; overflow-wrap: anywhere; }
+#fixture-export h3 { font: 700 22px var(--display); margin: 8px 0; }
+#fixture-export details { border-top: 1px solid var(--line); padding: 9px 0; }
+#fixture-export summary { cursor: pointer; font-weight: 600; color: var(--green); }
+#fixture-export p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 8px 0; }
+#fixture-export span { color: var(--muted); }
