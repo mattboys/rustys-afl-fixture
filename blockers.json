@@ -1,0 +1,32 @@
+{
+  "status": "infeasible",
+  "missing": [
+    "policy.a4",
+    "policy.mcg",
+    "policy.conditional",
+    "policy.sharing",
+    "policy.preferences",
+    "policy.times",
+    "A10 Carlton needs 1 double-up(s)",
+    "A10 Collingwood needs 1 double-up(s)",
+    "A10 Essendon needs 1 double-up(s)",
+    "A10 Richmond needs 1 double-up(s)",
+    "A10 St. Kilda needs 1 double-up(s)",
+    "A10 Adelaide needs 1 double-up(s)",
+    "A10 Brisbane needs 1 double-up(s)",
+    "A10 Greater Western Sydney needs 1 double-up(s)",
+    "A10 Sydney needs 1 double-up(s)",
+    "A10 Tasmania Devils needs 2 double-up(s)",
+    "A10 West Coast needs 1 double-up(s)",
+    "calendar"
+  ],
+  "conflicts": [
+    "VENUE R3 St. Kilda vs Collingwood at Melbourne Cricket Ground",
+    "VENUE R6 Essendon vs Melbourne at Adelaide Oval",
+    "A10 ('Essendon', 'Geelong') scheduled 3 times",
+    "A12 repeated host for ('Essendon', 'Geelong')",
+    "A11 ('Essendon', 'Geelong') R22 and R23",
+    "GRID R6 requires 9 games and 2 byes",
+    "GRID R6 requires 11 Victorian clubs"
+  ]
+}

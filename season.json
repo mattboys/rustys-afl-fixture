@@ -1,0 +1,1834 @@
+{
+  "parameters": {
+    "Teams": "19",
+    "Regular-season rounds": "27",
+    "Games per team": "24 (12 Home + 12 Away)",
+    "Byes per team": "3",
+    "Games per round": "Varies with the assigned byes; each round has the supplied broadcast slots",
+    "Matches played twice": "6 per team (Regular + Assigned + Conditional opponents)",
+    "Matches played once": "12 per team (remaining opponents)",
+    "Total regular-season matches": "228 (19 teams × 24 games ÷ 2)"
+  },
+  "rules": {
+    "A1": "Every team must play exactly 12 Home and 12 Away games, and have exactly 3 Byes",
+    "A2": "No team can play more than 3 consecutive Away games",
+    "A3": "No Interstate team can play more than 2 consecutive Away games, UNLESS separated by a Bye (e.g. Away, Bye, Away, Away — or — Away, Away, Bye, Away)",
+    "A4": "No Victorian team can play more than 2 consecutive Away games against Interstate teams, UNLESS separated by a Bye. It IS acceptable for a Victorian team to play 3 consecutive Away games against other Victorian teams",
+    "A5": "No Victorian team can play more than 2 consecutive games at interstate locations, UNLESS separated by a Bye. (Relevant because of Gather Round)",
+    "A6": "No team can play 2 consecutive Away games against both WA teams (Fremantle and West Coast), UNLESS separated by a Bye over 3 rounds (e.g. Away, Bye, Away)",
+    "A7": "All byes must be separated by at least 2 games between occurrences",
+    "A8": "No team can have its first Bye after Round 16",
+    "A9": "No team can have all 3 Byes before Round 16",
+    "A10": "Each team plays 6 opponents twice and 12 opponents once. The \"twice\" opponents are determined by: Regular (fixed rivalries), Assigned (same ladder bracket), and Conditional (when a Regular opponent falls in the same bracket, requiring an extra double-up)",
+    "A11": "Minimum 5-round separation between rematches (games against the same opponent)",
+    "A12": "A team cannot host the same opponent twice (if you play them twice, one is Home, one is Away)",
+    "A13": "All teams must have a minimum 5 days off (not counting match days) between consecutive games",
+    "A14": "No more than one game at the same venue on the same day",
+    "P1": "For each Pair (same-state interstate teams), when both are playing in a round, one should be Home and the other Away",
+    "P2": "Interstate teams should alternate Home and Away from week to week where possible"
+  },
+  "rounds": 27,
+  "homes": 12,
+  "byes_per_team": 3,
+  "doubles": 6,
+  "bye_boundary": 16,
+  "rematch_gap": 5,
+  "days_off": 5,
+  "teams": {
+    "Carlton": {
+      "state": "VIC",
+      "primary": "Docklands Stadium",
+      "secondary": [
+        "Melbourne Cricket Ground"
+      ],
+      "bracket": "D",
+      "position": 14,
+      "regular": [
+        "Collingwood",
+        "Essendon",
+        "Richmond"
+      ],
+      "assigned": [
+        "Gold Coast",
+        "Fremantle"
+      ],
+      "conditional": null
+    },
+    "Collingwood": {
+      "state": "VIC",
+      "primary": "Melbourne Cricket Ground",
+      "secondary": [],
+      "bracket": "C",
+      "position": 12,
+      "regular": [
+        "Carlton",
+        "Essendon",
+        "St. Kilda"
+      ],
+      "assigned": [
+        "Melbourne",
+        "Port Adelaide"
+      ],
+      "conditional": null
+    },
+    "Essendon": {
+      "state": "VIC",
+      "primary": "Docklands Stadium",
+      "secondary": [
+        "Melbourne Cricket Ground"
+      ],
+      "bracket": "E",
+      "position": 18,
+      "regular": [
+        "Carlton",
+        "Collingwood",
+        "Geelong"
+      ],
+      "assigned": [
+        "Brisbane",
+        "Tasmania Devils"
+      ],
+      "conditional": null
+    },
+    "Geelong": {
+      "state": "VIC",
+      "primary": "Kardinia Park",
+      "secondary": [
+        "Melbourne Cricket Ground"
+      ],
+      "bracket": "A",
+      "position": 3,
+      "regular": [
+        "Essendon",
+        "Hawthorn",
+        "North Melbourne"
+      ],
+      "assigned": [
+        "Greater Western Sydney",
+        "Sydney",
+        "Western Bulldogs"
+      ],
+      "conditional": []
+    },
+    "Hawthorn": {
+      "state": "VIC",
+      "primary": "Melbourne Cricket Ground",
+      "secondary": [
+        "Cazaly's Stadium"
+      ],
+      "bracket": "B",
+      "position": 6,
+      "regular": [
+        "Geelong",
+        "Richmond",
+        "St. Kilda"
+      ],
+      "assigned": [
+        "Adelaide",
+        "North Melbourne",
+        "West Coast"
+      ],
+      "conditional": []
+    },
+    "Melbourne": {
+      "state": "VIC",
+      "primary": "Melbourne Cricket Ground",
+      "secondary": [
+        "Traegar Park"
+      ],
+      "bracket": "C",
+      "position": 11,
+      "regular": [
+        "Brisbane",
+        "Sydney",
+        "Western Bulldogs"
+      ],
+      "assigned": [
+        "Collingwood",
+        "St. Kilda",
+        "Port Adelaide"
+      ],
+      "conditional": []
+    },
+    "North Melbourne": {
+      "state": "VIC",
+      "primary": "Docklands Stadium",
+      "secondary": [],
+      "bracket": "B",
+      "position": 7,
+      "regular": [
+        "Geelong",
+        "Richmond",
+        "Western Bulldogs"
+      ],
+      "assigned": [
+        "Adelaide",
+        "Hawthorn",
+        "West Coast"
+      ],
+      "conditional": []
+    },
+    "Richmond": {
+      "state": "VIC",
+      "primary": "Melbourne Cricket Ground",
+      "secondary": [],
+      "bracket": "D",
+      "position": 13,
+      "regular": [
+        "Carlton",
+        "Hawthorn",
+        "North Melbourne"
+      ],
+      "assigned": [
+        "Carlton",
+        "Gold Coast",
+        "Fremantle"
+      ],
+      "conditional": null
+    },
+    "St. Kilda": {
+      "state": "VIC",
+      "primary": "Docklands Stadium",
+      "secondary": [],
+      "bracket": "C",
+      "position": 9,
+      "regular": [
+        "Collingwood",
+        "Hawthorn",
+        "Western Bulldogs"
+      ],
+      "assigned": [
+        "Collingwood",
+        "Melbourne",
+        "Port Adelaide"
+      ],
+      "conditional": null
+    },
+    "Western Bulldogs": {
+      "state": "VIC",
+      "primary": "Docklands Stadium",
+      "secondary": [
+        "Eureka Stadium"
+      ],
+      "bracket": "A",
+      "position": 1,
+      "regular": [
+        "Melbourne",
+        "North Melbourne",
+        "St. Kilda"
+      ],
+      "assigned": [
+        "Geelong",
+        "Greater Western Sydney",
+        "Sydney"
+      ],
+      "conditional": []
+    },
+    "Adelaide": {
+      "state": "SA",
+      "primary": "Adelaide Oval",
+      "secondary": [],
+      "bracket": "B",
+      "position": 5,
+      "regular": [
+        "Fremantle",
+        "Port Adelaide",
+        "West Coast"
+      ],
+      "assigned": [
+        "Hawthorn",
+        "North Melbourne"
+      ],
+      "conditional": null
+    },
+    "Brisbane": {
+      "state": "QLD",
+      "primary": "Gabba",
+      "secondary": [],
+      "bracket": "E",
+      "position": 17,
+      "regular": [
+        "Gold Coast",
+        "Melbourne",
+        "Sydney"
+      ],
+      "assigned": [
+        "Essendon",
+        "Tasmania Devils"
+      ],
+      "conditional": null
+    },
+    "Fremantle": {
+      "state": "WA",
+      "primary": "Perth Stadium",
+      "secondary": [],
+      "bracket": "D",
+      "position": 16,
+      "regular": [
+        "Adelaide",
+        "Port Adelaide",
+        "West Coast"
+      ],
+      "assigned": [
+        "Carlton",
+        "Gold Coast",
+        "Richmond"
+      ],
+      "conditional": []
+    },
+    "Gold Coast": {
+      "state": "QLD",
+      "primary": "Carrara Stadium",
+      "secondary": [
+        "Marrara Oval",
+        "Riverway Stadium"
+      ],
+      "bracket": "D",
+      "position": 15,
+      "regular": [
+        "Brisbane",
+        "Greater Western Sydney",
+        "Tasmania Devils"
+      ],
+      "assigned": [
+        "Carlton",
+        "Fremantle",
+        "Richmond"
+      ],
+      "conditional": []
+    },
+    "Greater Western Sydney": {
+      "state": "NSW",
+      "primary": "Sydney Showground Stadium",
+      "secondary": [
+        "Manuka Oval"
+      ],
+      "bracket": "A",
+      "position": 4,
+      "regular": [
+        "Gold Coast",
+        "Sydney",
+        "Tasmania Devils"
+      ],
+      "assigned": [
+        "Geelong",
+        "Sydney",
+        "Western Bulldogs"
+      ],
+      "conditional": []
+    },
+    "Port Adelaide": {
+      "state": "SA",
+      "primary": "Adelaide Oval",
+      "secondary": [],
+      "bracket": "C",
+      "position": 10,
+      "regular": [
+        "Adelaide",
+        "Fremantle",
+        "West Coast"
+      ],
+      "assigned": [
+        "Collingwood",
+        "Melbourne",
+        "St. Kilda"
+      ],
+      "conditional": []
+    },
+    "Sydney": {
+      "state": "NSW",
+      "primary": "Sydney Cricket Ground",
+      "secondary": [],
+      "bracket": "A",
+      "position": 2,
+      "regular": [
+        "Brisbane",
+        "Greater Western Sydney",
+        "Melbourne"
+      ],
+      "assigned": [
+        "Geelong",
+        "Greater Western Sydney",
+        "Western Bulldogs"
+      ],
+      "conditional": null
+    },
+    "Tasmania Devils": {
+      "state": "TAS",
+      "primary": "Port Macquarie Stadium",
+      "secondary": [
+        "York Park"
+      ],
+      "bracket": "E",
+      "position": 19,
+      "regular": [
+        "Gold Coast",
+        "Greater Western Sydney"
+      ],
+      "assigned": [
+        "Brisbane",
+        "Essendon"
+      ],
+      "conditional": null
+    },
+    "West Coast": {
+      "state": "WA",
+      "primary": "Perth Stadium",
+      "secondary": [],
+      "bracket": "B",
+      "position": 8,
+      "regular": [
+        "Adelaide",
+        "Fremantle",
+        "Port Adelaide"
+      ],
+      "assigned": [
+        "Adelaide",
+        "Hawthorn",
+        "North Melbourne"
+      ],
+      "conditional": null
+    }
+  },
+  "pairs": [
+    [
+      "Adelaide",
+      "Port Adelaide"
+    ],
+    [
+      "Brisbane",
+      "Gold Coast"
+    ],
+    [
+      "Fremantle",
+      "West Coast"
+    ],
+    [
+      "Greater Western Sydney",
+      "Sydney"
+    ]
+  ],
+  "venues": {
+    "Melbourne Cricket Ground": {
+      "state": "VIC",
+      "location": "Melbourne, VIC",
+      "code": "MCG"
+    },
+    "Docklands Stadium": {
+      "state": "VIC",
+      "location": "Melbourne, VIC",
+      "code": "DS"
+    },
+    "Kardinia Park": {
+      "state": "VIC",
+      "location": "Geelong, VIC",
+      "code": "KP"
+    },
+    "Adelaide Oval": {
+      "state": "SA",
+      "location": "Adelaide, SA",
+      "code": "AO"
+    },
+    "Gabba": {
+      "state": "QLD",
+      "location": "Brisbane, QLD",
+      "code": "G / Gabba"
+    },
+    "Perth Stadium": {
+      "state": "WA",
+      "location": "Perth, WA",
+      "code": "PS"
+    },
+    "Sydney Cricket Ground": {
+      "state": "NSW",
+      "location": "Sydney, NSW",
+      "code": "SCG"
+    },
+    "Sydney Showground Stadium": {
+      "state": "NSW",
+      "location": "Sydney, NSW",
+      "code": "SSS"
+    },
+    "Carrara Stadium": {
+      "state": "QLD",
+      "location": "Gold Coast, QLD",
+      "code": "CS (GC)"
+    },
+    "Port Macquarie Stadium": {
+      "state": "NSW",
+      "location": "Port Macquarie, NSW",
+      "code": "PMS"
+    },
+    "York Park": {
+      "state": "TAS",
+      "location": "Launceston, TAS",
+      "code": "YP"
+    },
+    "Manuka Oval": {
+      "state": "ACT",
+      "location": "Canberra, ACT",
+      "code": "MO (C)"
+    },
+    "Cazaly's Stadium": {
+      "state": "QLD",
+      "location": "Cairns, QLD",
+      "code": "CS (C)"
+    },
+    "Traegar Park": {
+      "state": "NT",
+      "location": "Alice Springs, NT",
+      "code": "TP"
+    },
+    "Marrara Oval": {
+      "state": "NT",
+      "location": "Darwin, NT",
+      "code": "MO (D)"
+    },
+    "Riverway Stadium": {
+      "state": "QLD",
+      "location": "Townsville, QLD",
+      "code": "RS"
+    },
+    "Eureka Stadium": {
+      "state": "VIC",
+      "location": "Ballarat, VIC",
+      "code": "ES"
+    },
+    "Lyndoch Oval": {
+      "state": "SA",
+      "location": "Barossa Valley"
+    },
+    "Summit Sports Park": {
+      "state": "SA",
+      "location": "Mt. Barker"
+    },
+    "Norwood Oval": {
+      "state": "SA",
+      "location": "Norwood"
+    }
+  },
+  "gather": [
+    "Adelaide Oval",
+    "Lyndoch Oval",
+    "Summit Sports Park",
+    "Norwood Oval"
+  ],
+  "gather_round": 6,
+  "quotas": [
+    {
+      "home": "Gold Coast",
+      "venue": "Marrara Oval",
+      "rounds": [
+        11,
+        12,
+        13,
+        22
+      ],
+      "count": 4
+    },
+    {
+      "home": "Gold Coast",
+      "venue": "Riverway Stadium",
+      "rounds": [
+        17,
+        18
+      ],
+      "count": 2
+    },
+    {
+      "home": "Hawthorn",
+      "venue": "Cazaly's Stadium",
+      "rounds": [
+        11,
+        12,
+        13,
+        22
+      ],
+      "count": 4
+    },
+    {
+      "home": "Melbourne",
+      "venue": "Traegar Park",
+      "rounds": [
+        11,
+        12,
+        13,
+        22
+      ],
+      "count": 4
+    },
+    {
+      "home": "Greater Western Sydney",
+      "venue": "Manuka Oval",
+      "rounds": [
+        8,
+        13,
+        22
+      ],
+      "count": 4
+    },
+    {
+      "home": "Western Bulldogs",
+      "venue": "Eureka Stadium",
+      "rounds": [
+        13,
+        22
+      ],
+      "count": 2
+    },
+    {
+      "home": "Collingwood",
+      "venue": "Docklands Stadium",
+      "rounds": [],
+      "count": 2
+    }
+  ],
+  "restrictions": [
+    {
+      "home": "Hawthorn",
+      "rounds": [
+        11,
+        12,
+        13,
+        22
+      ],
+      "venue": "Cazaly's Stadium",
+      "opponents": [
+        "Adelaide",
+        "Brisbane",
+        "Greater Western Sydney",
+        "Port Adelaide",
+        "Tasmania Devils"
+      ]
+    },
+    {
+      "home": "Gold Coast",
+      "rounds": [
+        11,
+        12
+      ],
+      "venue": "Marrara Oval",
+      "opponents": [
+        "Carlton",
+        "Collingwood",
+        "Geelong",
+        "St. Kilda",
+        "Western Bulldogs"
+      ]
+    },
+    {
+      "home": "Gold Coast",
+      "rounds": [
+        13
+      ],
+      "venue": "Marrara Oval",
+      "opponents": [
+        "Fremantle"
+      ]
+    },
+    {
+      "home": "Gold Coast",
+      "rounds": [
+        17,
+        18
+      ],
+      "venue": "Riverway Stadium",
+      "opponents": [
+        "Carlton",
+        "Collingwood",
+        "Essendon",
+        "Geelong",
+        "North Melbourne",
+        "Richmond",
+        "Western Bulldogs"
+      ]
+    },
+    {
+      "home": "Gold Coast",
+      "rounds": [
+        22
+      ],
+      "venue": "Marrara Oval",
+      "opponents": [
+        "West Coast"
+      ]
+    },
+    {
+      "home": "Greater Western Sydney",
+      "rounds": [
+        13,
+        22
+      ],
+      "venue": "Manuka Oval",
+      "opponents": [
+        "Adelaide",
+        "Brisbane",
+        "Port Adelaide",
+        "Richmond",
+        "St. Kilda",
+        "Tasmania Devils"
+      ]
+    },
+    {
+      "home": "Western Bulldogs",
+      "rounds": [
+        13,
+        22
+      ],
+      "venue": "Eureka Stadium",
+      "opponents": [
+        "Adelaide",
+        "Brisbane",
+        "Port Adelaide",
+        "Tasmania Devils"
+      ]
+    },
+    {
+      "home": "Melbourne",
+      "rounds": [
+        13,
+        22
+      ],
+      "venue": "Traegar Park",
+      "opponents": [
+        "Adelaide",
+        "Brisbane",
+        "Port Adelaide",
+        "Tasmania Devils"
+      ]
+    },
+    {
+      "home": "Geelong",
+      "rounds": [
+        22
+      ],
+      "venue": "Melbourne Cricket Ground",
+      "opponents": [
+        "Essendon"
+      ]
+    }
+  ],
+  "locks": [
+    {
+      "id": "1.1",
+      "round": 1,
+      "time": "Wed 7:10pm",
+      "date": null,
+      "venue": "Sydney Showground Stadium",
+      "status": "LOCKED",
+      "home": "Greater Western Sydney",
+      "away": "Geelong"
+    },
+    {
+      "id": "1.2",
+      "round": 1,
+      "time": "Thu 7:10pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Carlton",
+      "away": "Richmond"
+    },
+    {
+      "id": "1.3",
+      "round": 1,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": "Sydney Cricket Ground",
+      "status": "LOCKED",
+      "home": "Sydney",
+      "away": "Collingwood"
+    },
+    {
+      "id": "1.4",
+      "round": 1,
+      "time": "Sat 4:40pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "NOT LOCKED",
+      "home": "Hawthorn",
+      "away": "Essendon"
+    },
+    {
+      "id": "1.5",
+      "round": 1,
+      "time": "Sat 7:20pm",
+      "date": null,
+      "venue": "Gabba",
+      "status": "LOCKED",
+      "home": "Brisbane",
+      "away": "Melbourne"
+    },
+    {
+      "id": "1.6",
+      "round": 1,
+      "time": "Sun 3:20pm",
+      "date": null,
+      "venue": "Carrara Stadium",
+      "status": "LOCKED",
+      "home": "Gold Coast",
+      "away": "North Melbourne"
+    },
+    {
+      "id": "2.1",
+      "round": 2,
+      "time": "Thu 7:10pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Collingwood",
+      "away": "Richmond"
+    },
+    {
+      "id": "2.2",
+      "round": 2,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Essendon",
+      "away": "Carlton"
+    },
+    {
+      "id": "2.3",
+      "round": 2,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "2.4",
+      "round": 2,
+      "time": "Sun 6:40pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Melbourne",
+      "away": "Sydney"
+    },
+    {
+      "id": "2.5",
+      "round": 2,
+      "time": "Mon 3:20pm",
+      "date": null,
+      "venue": "Docklands Stadium",
+      "status": "LOCKED",
+      "home": "North Melbourne",
+      "away": "Geelong"
+    },
+    {
+      "id": "3.1",
+      "round": 3,
+      "time": "Thu 7:10pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "St. Kilda",
+      "away": "Collingwood"
+    },
+    {
+      "id": "3.2",
+      "round": 3,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "4.1",
+      "round": 4,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "5.1",
+      "round": 5,
+      "time": "Sat 7:20pm",
+      "date": null,
+      "venue": "Perth Stadium",
+      "status": "NOT LOCKED",
+      "home": "Fremantle",
+      "away": "West Coast"
+    },
+    {
+      "id": "5.2",
+      "round": 5,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "6.1",
+      "round": 6,
+      "time": "Thu 7:40pm",
+      "date": null,
+      "venue": "Adelaide Oval",
+      "status": "LOCKED",
+      "home": "Adelaide",
+      "away": "Carlton"
+    },
+    {
+      "id": "6.2",
+      "round": 6,
+      "time": "Fri 4:20pm",
+      "date": null,
+      "venue": "Lyndoch Oval",
+      "status": "UNLABELLED",
+      "home": null,
+      "home_source": "Victorian team 1",
+      "home_vic": true,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "6.3",
+      "round": 6,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": "Adelaide Oval",
+      "status": "LOCKED",
+      "home": "Collingwood",
+      "away": "Greater Western Sydney"
+    },
+    {
+      "id": "6.4",
+      "round": 6,
+      "time": "Sat 1:40pm",
+      "date": null,
+      "venue": "Summit Sports Park",
+      "status": "UNLABELLED",
+      "home": null,
+      "home_source": "Victorian team 2",
+      "home_vic": true,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "6.5",
+      "round": 6,
+      "time": "Sat 3:20pm",
+      "date": null,
+      "venue": "Norwood Oval",
+      "status": "UNLABELLED",
+      "home": null,
+      "home_source": "Victorian team 3",
+      "home_vic": true,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "6.6",
+      "round": 6,
+      "time": "Sat 7:20pm",
+      "date": null,
+      "venue": "Adelaide Oval",
+      "status": "LOCKED",
+      "home": "Port Adelaide",
+      "away": null,
+      "away_source": "Victorian team 4",
+      "away_vic": true
+    },
+    {
+      "id": "6.7",
+      "round": 6,
+      "time": "Sat 7:20pm",
+      "date": null,
+      "venue": "Lyndoch Oval",
+      "status": "UNLABELLED",
+      "home": null,
+      "home_source": "Victorian team 5",
+      "home_vic": true,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "6.8",
+      "round": 6,
+      "time": "Sun 2:10pm",
+      "date": null,
+      "venue": "Summit Sports Park",
+      "status": "UNLABELLED",
+      "home": null,
+      "home_source": "Victorian team 6",
+      "home_vic": true,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "6.9",
+      "round": 6,
+      "time": "Sun 3:20pm",
+      "date": null,
+      "venue": "Adelaide Oval",
+      "status": "UNLABELLED",
+      "home": "Essendon",
+      "away": "Melbourne"
+    },
+    {
+      "id": "7.1",
+      "round": 7,
+      "time": "Wed 7:10pm",
+      "date": null,
+      "venue": "Docklands Stadium",
+      "status": "LOCKED",
+      "home": "Carlton",
+      "away": "North Melbourne"
+    },
+    {
+      "id": "7.2",
+      "round": 7,
+      "time": "Thu 7:40pm",
+      "date": null,
+      "venue": "Gabba",
+      "status": "LOCKED",
+      "home": "Brisbane",
+      "away": "Collingwood"
+    },
+    {
+      "id": "7.3",
+      "round": 7,
+      "time": "Thu 7:40pm",
+      "date": null,
+      "venue": "Sydney Cricket Ground",
+      "status": "LOCKED",
+      "home": "Sydney",
+      "away": "Greater Western Sydney"
+    },
+    {
+      "id": "7.4",
+      "round": 7,
+      "time": "Sun 6:40pm",
+      "date": null,
+      "venue": "Docklands Stadium",
+      "status": "LOCKED",
+      "home": "Essendon",
+      "away": "Western Bulldogs"
+    },
+    {
+      "id": "7.5",
+      "round": 7,
+      "time": "Mon 3:20pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Hawthorn",
+      "away": "Geelong"
+    },
+    {
+      "id": "8.1",
+      "round": 8,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "8.2",
+      "round": 8,
+      "time": "Mon 7:20pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Melbourne",
+      "away": "Richmond"
+    },
+    {
+      "id": "8.3",
+      "round": 8,
+      "time": "Tue 3:20pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Collingwood",
+      "away": "Essendon"
+    },
+    {
+      "id": "8.4",
+      "round": 8,
+      "time": "Tue 7:10pm",
+      "date": null,
+      "venue": "Manuka Oval",
+      "status": "LOCKED",
+      "home": "Greater Western Sydney",
+      "away": "St. Kilda"
+    },
+    {
+      "id": "9.1",
+      "round": 9,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "10.1",
+      "round": 10,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "10.2",
+      "round": 10,
+      "time": "Mon 3:20pm",
+      "date": null,
+      "venue": "Gabba",
+      "status": "LOCKED",
+      "home": "Brisbane",
+      "away": "Gold Coast"
+    },
+    {
+      "id": "11.1",
+      "round": 11,
+      "time": "Thu 7:40pm",
+      "date": null,
+      "venue": "Cazaly's Stadium",
+      "status": "RESTRICTED",
+      "home": "Hawthorn",
+      "away": null,
+      "away_source": "TBD (restricted interstate opponent)"
+    },
+    {
+      "id": "11.2",
+      "round": 11,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": "Traegar Park",
+      "status": "NOT LOCKED",
+      "home": "Melbourne",
+      "away": "Fremantle"
+    },
+    {
+      "id": "11.3",
+      "round": 11,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team 2)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "11.4",
+      "round": 11,
+      "time": "Sat 7:20pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Richmond",
+      "away": "Essendon"
+    },
+    {
+      "id": "11.5",
+      "round": 11,
+      "time": "Sun 6:40pm",
+      "date": null,
+      "venue": "Marrara Oval",
+      "status": "LOCKED",
+      "home": "Gold Coast",
+      "away": null,
+      "away_source": "TBD (Victorian team)",
+      "away_vic": true
+    },
+    {
+      "id": "12.1",
+      "round": 12,
+      "time": "Thu 7:40pm",
+      "date": null,
+      "venue": "Cazaly's Stadium",
+      "status": "RESTRICTED",
+      "home": "Hawthorn",
+      "away": null,
+      "away_source": "TBD (restricted interstate opponent)"
+    },
+    {
+      "id": "12.2",
+      "round": 12,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": "Traegar Park",
+      "status": "NOT LOCKED",
+      "home": "Melbourne",
+      "away": "West Coast"
+    },
+    {
+      "id": "12.3",
+      "round": 12,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team 2)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "12.4",
+      "round": 12,
+      "time": "Sun 6:40pm",
+      "date": null,
+      "venue": "Marrara Oval",
+      "status": "LOCKED",
+      "home": "Gold Coast",
+      "away": null,
+      "away_source": "TBD (Victorian team)",
+      "away_vic": true
+    },
+    {
+      "id": "13.1",
+      "round": 13,
+      "time": "Thu 7:40pm",
+      "date": null,
+      "venue": "Cazaly's Stadium",
+      "status": "RESTRICTED",
+      "home": "Hawthorn",
+      "away": null,
+      "away_source": "TBD (restricted interstate opponent)"
+    },
+    {
+      "id": "13.2",
+      "round": 13,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Carlton",
+      "away": "Collingwood"
+    },
+    {
+      "id": "13.3",
+      "round": 13,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "13.4",
+      "round": 13,
+      "time": "Sat 1:40pm",
+      "date": null,
+      "venue": "Manuka Oval",
+      "status": "RESTRICTED",
+      "home": "Greater Western Sydney",
+      "away": null,
+      "away_source": "TBD (restricted opponent)"
+    },
+    {
+      "id": "13.5",
+      "round": 13,
+      "time": "Sat 4:40pm",
+      "date": null,
+      "venue": "Eureka Stadium",
+      "status": "RESTRICTED",
+      "home": "Western Bulldogs",
+      "away": null,
+      "away_source": "TBD (restricted interstate opponent)"
+    },
+    {
+      "id": "13.6",
+      "round": 13,
+      "time": "Sat 7:20pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Geelong",
+      "away": "Essendon"
+    },
+    {
+      "id": "13.7",
+      "round": 13,
+      "time": "Sun 3:20pm",
+      "date": null,
+      "venue": "Traegar Park",
+      "status": "RESTRICTED",
+      "home": "Melbourne",
+      "away": null,
+      "away_source": "TBD (restricted interstate opponent)"
+    },
+    {
+      "id": "13.8",
+      "round": 13,
+      "time": "Sun 6:40pm",
+      "date": null,
+      "venue": "Marrara Oval",
+      "status": "LOCKED",
+      "home": "Gold Coast",
+      "away": "Fremantle"
+    },
+    {
+      "id": "14.1",
+      "round": 14,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "15.1",
+      "round": 15,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "15.2",
+      "round": 15,
+      "time": "Sun 6:40pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Carlton",
+      "away": "Essendon"
+    },
+    {
+      "id": "15.3",
+      "round": 15,
+      "time": "Mon 3:20pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Collingwood",
+      "away": "Melbourne"
+    },
+    {
+      "id": "16.1",
+      "round": 16,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "17.1",
+      "round": 17,
+      "time": "Thu 7:10pm",
+      "date": null,
+      "venue": "Docklands Stadium",
+      "status": "LOCKED",
+      "home": "St. Kilda",
+      "away": "Hawthorn"
+    },
+    {
+      "id": "17.2",
+      "round": 17,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "17.3",
+      "round": 17,
+      "time": "Sat 7:20pm",
+      "date": null,
+      "venue": "Riverway Stadium",
+      "status": "RESTRICTED",
+      "home": "Gold Coast",
+      "away": null,
+      "away_source": "TBD (restricted opponent)"
+    },
+    {
+      "id": "18.1",
+      "round": 18,
+      "time": "Thu 7:10pm",
+      "date": null,
+      "venue": "Docklands Stadium",
+      "status": "LOCKED",
+      "home": "St. Kilda",
+      "away": "Richmond"
+    },
+    {
+      "id": "18.2",
+      "round": 18,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": null,
+      "status": "LOCKED",
+      "home": null,
+      "home_source": "TBD (Interstate team)",
+      "home_vic": false,
+      "away": null,
+      "away_source": "—"
+    },
+    {
+      "id": "18.3",
+      "round": 18,
+      "time": "Sat 7:20pm",
+      "date": null,
+      "venue": "Riverway Stadium",
+      "status": "RESTRICTED",
+      "home": "Gold Coast",
+      "away": null,
+      "away_source": "TBD (restricted opponent)"
+    },
+    {
+      "id": "22.1",
+      "round": 22,
+      "time": "Thu 7:10pm",
+      "date": null,
+      "venue": "Cazaly's Stadium",
+      "status": "RESTRICTED",
+      "home": "Hawthorn",
+      "away": null,
+      "away_source": "TBD (restricted interstate opponent)"
+    },
+    {
+      "id": "22.2",
+      "round": 22,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Collingwood",
+      "away": "Carlton"
+    },
+    {
+      "id": "22.3",
+      "round": 22,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": "Marrara Oval",
+      "status": "RESTRICTED",
+      "home": "Gold Coast",
+      "away": "West Coast"
+    },
+    {
+      "id": "22.4",
+      "round": 22,
+      "time": "Sat 1:40pm",
+      "date": null,
+      "venue": "Manuka Oval",
+      "status": "RESTRICTED",
+      "home": "Greater Western Sydney",
+      "away": null,
+      "away_source": "TBD (restricted opponent)"
+    },
+    {
+      "id": "22.5",
+      "round": 22,
+      "time": "Sat 4:40pm",
+      "date": null,
+      "venue": "Eureka Stadium",
+      "status": "RESTRICTED",
+      "home": "Western Bulldogs",
+      "away": null,
+      "away_source": "TBD (restricted interstate opponent)"
+    },
+    {
+      "id": "22.6",
+      "round": 22,
+      "time": "Sat 7:20pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "RESTRICTED",
+      "home": "Geelong",
+      "away": "Essendon"
+    },
+    {
+      "id": "22.7",
+      "round": 22,
+      "time": "Sun 3:20pm",
+      "date": null,
+      "venue": "Traegar Park",
+      "status": "RESTRICTED",
+      "home": "Melbourne",
+      "away": null,
+      "away_source": "TBD (restricted interstate opponent)"
+    },
+    {
+      "id": "23.1",
+      "round": 23,
+      "time": "Thu 7:10pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Collingwood",
+      "away": "St. Kilda"
+    },
+    {
+      "id": "23.2",
+      "round": 23,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Essendon",
+      "away": "Geelong"
+    },
+    {
+      "id": "23.3",
+      "round": 23,
+      "time": "Sat 4:40pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "NOT LOCKED",
+      "home": "Carlton",
+      "away": "Sydney"
+    },
+    {
+      "id": "23.4",
+      "round": 23,
+      "time": "Sat 7:20pm",
+      "date": null,
+      "venue": "Docklands Stadium",
+      "status": "NOT LOCKED",
+      "home": "North Melbourne",
+      "away": "Brisbane"
+    },
+    {
+      "id": "23.5",
+      "round": 23,
+      "time": "Sun 3:20pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "NOT LOCKED",
+      "home": "Melbourne",
+      "away": "Western Bulldogs"
+    },
+    {
+      "id": "24.1",
+      "round": 24,
+      "time": "Thu 7:10pm",
+      "date": null,
+      "venue": "Kardinia Park",
+      "status": "LOCKED",
+      "home": "Geelong",
+      "away": null,
+      "away_source": "TBD (Interstate team)",
+      "away_vic": false
+    },
+    {
+      "id": "24.2",
+      "round": 24,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": "Melbourne Cricket Ground",
+      "status": "LOCKED",
+      "home": "Essendon",
+      "away": "Collingwood"
+    },
+    {
+      "id": "24.3",
+      "round": 24,
+      "time": "Fri 7:40pm",
+      "date": null,
+      "venue": "Gabba",
+      "status": "NOT LOCKED",
+      "home": "Brisbane",
+      "away": "Carlton"
+    },
+    {
+      "id": "24.4",
+      "round": 24,
+      "time": "Sat 4:40pm",
+      "date": null,
+      "venue": "Sydney Cricket Ground",
+      "status": "NOT LOCKED",
+      "home": "Sydney",
+      "away": "Melbourne"
+    },
+    {
+      "id": "24.5",
+      "round": 24,
+      "time": "Sat 7:20pm",
+      "date": null,
+      "venue": null,
+      "status": "NOT LOCKED",
+      "home": "West Coast",
+      "away": "Fremantle"
+    }
+  ],
+  "patterns": {
+    "Fremantle": [
+      "A",
+      "H",
+      "A",
+      "H",
+      "H",
+      "A",
+      "BYE",
+      "H",
+      "A",
+      "H",
+      "A",
+      "H",
+      "A",
+      "H",
+      "A",
+      "H",
+      "A",
+      "H",
+      "A",
+      "H",
+      "A",
+      "H",
+      "BYE",
+      "A",
+      "H",
+      "BYE",
+      "A"
+    ],
+    "West Coast": [
+      "H",
+      "A",
+      "H",
+      "BYE",
+      "A",
+      "A",
+      "H",
+      "A",
+      "H",
+      "A",
+      "H",
+      "A",
+      "H",
+      "A",
+      "H",
+      "A",
+      "H",
+      "A",
+      "H",
+      "A",
+      "H",
+      "A",
+      "BYE",
+      "H",
+      "A",
+      "BYE",
+      "H"
+    ]
+  },
+  "byes": {
+    "4": [
+      "West Coast"
+    ],
+    "6": [
+      "North Melbourne"
+    ],
+    "7": [
+      "Fremantle"
+    ],
+    "9": [
+      "Collingwood",
+      "Essendon",
+      "Greater Western Sydney",
+      "North Melbourne",
+      "St. Kilda"
+    ],
+    "11": [
+      "Brisbane"
+    ],
+    "23": [
+      "Fremantle",
+      "West Coast"
+    ],
+    "26": [
+      "Fremantle",
+      "West Coast"
+    ]
+  },
+  "bye_choices": [
+    {
+      "round": 6,
+      "teams": [
+        "Brisbane",
+        "Sydney"
+      ],
+      "count": 1
+    }
+  ],
+  "reported_counts": {
+    "Adelaide": [
+      1,
+      0,
+      0
+    ],
+    "Brisbane": [
+      4,
+      1,
+      1
+    ],
+    "Carlton": [
+      5,
+      4,
+      0
+    ],
+    "Collingwood": [
+      6,
+      5,
+      1
+    ],
+    "Essendon": [
+      3,
+      5,
+      1
+    ],
+    "Fremantle": [
+      12,
+      12,
+      3
+    ],
+    "Geelong": [
+      2,
+      3,
+      0
+    ],
+    "Gold Coast": [
+      7,
+      1,
+      0
+    ],
+    "Greater Western Sydney": [
+      3,
+      2,
+      1
+    ],
+    "Hawthorn": [
+      5,
+      1,
+      0
+    ],
+    "Melbourne": [
+      6,
+      3,
+      0
+    ],
+    "North Melbourne": [
+      2,
+      2,
+      1
+    ],
+    "Port Adelaide": [
+      1,
+      0,
+      0
+    ],
+    "Richmond": [
+      1,
+      4,
+      1
+    ],
+    "St. Kilda": [
+      3,
+      2,
+      1
+    ],
+    "Sydney": [
+      3,
+      1,
+      0
+    ],
+    "Tasmania Devils": [
+      0,
+      0,
+      0
+    ],
+    "West Coast": [
+      12,
+      12,
+      3
+    ],
+    "Western Bulldogs": [
+      2,
+      1,
+      0
+    ]
+  },
+  "standard_slots": {
+    "1": "Thursday 7:10pm (or 7:40pm)",
+    "2": "Friday 7:40pm",
+    "3": "Friday 7:40pm (second game)",
+    "4": "Saturday 1:40pm",
+    "5": "Saturday 4:40pm",
+    "6": "Saturday 7:20pm",
+    "7": "Saturday 7:20pm (second game)",
+    "8": "Sunday 3:20pm",
+    "9": "Sunday 4:40pm (or 6:40pm)"
+  },
+  "calendar": null,
+  "policy": {
+    "times": null,
+    "a4": null,
+    "mcg": null,
+    "conditional": null,
+    "sharing": null,
+    "preferences": null
+  },
+  "trips": {
+    "Gold Coast": "any",
+    "Hawthorn": "VIC",
+    "Melbourne": "VIC"
+  }
+}
