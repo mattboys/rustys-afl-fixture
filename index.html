@@ -237,7 +237,9 @@ Objective: lexicographically maximize (P1, P2, -mutable_base_changes)</code></pr
           <div class="notice notice-neutral"><div class="notice-symbol">i</div><div><strong>Why CP-SAT, not a greedy fill?</strong><p>Assignments interact globally: choosing an opponent consumes two teams' round capacity, changes both travel streaks, and may force a venue or rematch elsewhere. A greedy local choice can dead-end late; constraint propagation exposes contradictions early and supports explainable infeasibility checks.</p></div></div>
         </div>
         <div class="solver-panel" id="solver-audit" role="tabpanel" hidden>
-          <div class="audit-intro"><div><span class="eyebrow">BROWSER-LOCAL / NO UPLOAD</span><h2>Audit a candidate schedule</h2><p>Paste JSON with <code>matches</code> and <code>byes</code>. The audit runs in this browser. A date is an ISO calendar date; required schema is shown beside the editor.</p></div><button class="quiet-button" id="load-schema">Load empty schema <span>↓</span></button></div>
+          <div class="audit-intro"><div><span class="eyebrow">BROWSER-LOCAL / NO UPLOAD</span><h2>Audit a candidate schedule</h2><p>Paste JSON with <code>matches</code> and <code>byes</code>. Browser checks cover a subset of the rules. Import the Python report for full validation. A date is an ISO calendar date; required schema is shown beside the editor.</p></div><button class="quiet-button" id="load-schema">Load empty schema <span>↓</span></button></div>
+          <label class="export-picker">Open fixture or Python report <input type="file" accept=".json,application/json" id="fixture-file"></label>
+          <section id="fixture-export" aria-live="polite"></section>
           <div class="audit-layout">
             <div class="editor-column"><label for="schedule-json" class="field-label">CANDIDATE JSON</label><textarea id="schedule-json" spellcheck="false" aria-label="Candidate schedule JSON" placeholder='{"matches": [], "byes": []}'></textarea><div class="editor-actions"><button class="primary-button" id="run-audit">Run audit <span>→</span></button><span id="audit-message" role="status">Candidate remains on this device.</span></div></div>
             <aside class="schema-column"><span class="field-label">EXPECTED SHAPE</span><pre><code>{
@@ -245,10 +247,10 @@ Objective: lexicographically maximize (P1, P2, -mutable_base_changes)</code></pr
     {
       "round": 1,
       "date": "2026-03-12",
-      "day": "Thursday",
+      "time": "Thu 7:10pm",
       "home": "Carlton",
       "away": "Richmond",
-      "venue": "MCG"
+      "venue": "Melbourne Cricket Ground"
     }
   ],
   "byes": [

@@ -603,11 +603,81 @@ function auditSchedule(candidate) {
   return { checks: checkResults, failures, unknown, passes, complete, problems };
 }
 
+// Reports are imported evidence. Keep them separate from the live browser checks.
+function showExport(data) {
+  const panel = $("#fixture-export");
+  panel.replaceChildren();
+  const report = data.validation ?? data;
+  const add = (parent, tag, text) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  };
+  if (report.status) {
+    add(panel, "h3", `Imported Python report · ${report.status}`);
+    if (report.reason) add(panel, "p", report.reason);
+    if (data.scores) {
+      add(panel, "p", `P1 ${data.scores.P1} · P2 ${data.scores.P2} · Optimality proven for ${data.proven?.join(", ") || "neither score"}`);
+    }
+    for (const [key, title] of [["errors", "Violations"], ["conflicts", "Specification conflicts"], ["missing", "Missing information"]]) {
+      if (!report[key]?.length) continue;
+      const group = add(panel, "details", "");
+      group.open = key !== "missing";
+      add(group, "summary", `${title} (${report[key].length})`);
+      const list = add(group, "ul", "");
+      for (const item of report[key]) add(list, "li", typeof item === "string" ? item : `${item.rule} · ${item.message}`);
+    }
+  }
+  const rounds = new Map();
+  for (const row of [...(data.matches || []), ...(data.byes || [])]) {
+    if (!row || !Number.isInteger(row.round)) continue;
+    if (!rounds.has(row.round)) rounds.set(row.round, []);
+    rounds.get(row.round).push(row);
+  }
+  if (rounds.size) add(panel, "h3", "Candidate by round");
+  for (const round of [...rounds.keys()].sort((a, b) => a - b)) {
+    const group = add(panel, "details", "");
+    group.open = round === Math.min(...rounds.keys());
+    add(group, "summary", `Round ${round}`);
+    for (const row of rounds.get(round)) {
+      const line = add(group, "p", "");
+      if (row.team) add(line, "strong", `Bye · ${row.team}`);
+      else {
+        add(line, "strong", `${row.home} v ${row.away}`);
+        add(line, "span", [row.date, row.time || row.day, row.venue].filter(Boolean).join(" · "));
+      }
+    }
+  }
+}
+
+async function loadExport(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  $("#fixture-export").replaceChildren();
+  $("#audit-results").replaceChildren();
+  $("#schedule-json").value = "";
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data?.status && !Array.isArray(data?.matches)) throw new Error("Expected a fixture or report.");
+    if (Array.isArray(data.matches)) {
+      $("#schedule-json").value = JSON.stringify({ matches: data.matches, byes: data.byes }, null, 2);
+    }
+    showExport(data);
+    $("#audit-message").textContent = "Imported locally. Run audit for separate browser checks.";
+  } catch (error) {
+    $("#fixture-export").replaceChildren();
+    $("#audit-message").textContent = `Import failed · ${error.message}`;
+  }
+  event.target.value = "";
+}
+
 function runAudit() {
   const resultNode = $("#audit-results");
   try {
     const candidate = JSON.parse($("#schedule-json").value || "{}");
     if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) throw new Error("Top-level JSON must be an object.");
+    if (!$("#fixture-export").childElementCount) showExport({ matches: candidate.matches, byes: candidate.byes });
     const result = auditSchedule(candidate);
     $("#audit-message").textContent = "Audit ran locally; nothing was uploaded.";
     resultNode.innerHTML = `<div class="audit-summary"><div><strong>${result.passes}</strong><span>PASS</span></div><div><strong>${result.failures}</strong><span>FAIL</span></div><div><strong>${result.unknown}</strong><span>UNKNOWN</span></div><div><strong>${result.complete ? "YES" : "NO"}</strong><span>27-ROUND COMPLETE</span></div></div>${result.checks.map(check => `<div class="audit-check"><span class="audit-check-id">${escapeHTML(check.id)}</span><span class="audit-check-title">${escapeHTML(check.title)}</span><span class="audit-status ${check.status === "PASS" || check.status === "INFO" ? "pass" : check.status === "FAIL" ? "fail" : "unknown"}">${escapeHTML(check.status)}</span><span class="audit-check-detail">${escapeHTML(check.detail)}</span></div>`).join("")}`;
@@ -677,7 +747,13 @@ function bindEvents() {
     const button = event.target.closest("[data-team]"); if (!button) return;
     document.body.dataset.selectedTeam = button.dataset.team; renderTeams();
   });
-  $("#load-schema").addEventListener("click", () => { $("#schedule-json").value = JSON.stringify({ matches: [], byes: [] }, null, 2); });
+  $("#fixture-file").addEventListener("change", loadExport);
+  $("#schedule-json").addEventListener("input", () => {
+    $("#fixture-export").replaceChildren();
+    $("#audit-results").replaceChildren();
+    $("#audit-message").textContent = "Run audit to check edits.";
+  });
+  $("#load-schema").addEventListener("click", () => { $("#schedule-json").value = JSON.stringify({ matches: [], byes: [] }, null, 2); $("#schedule-json").dispatchEvent(new Event("input")); });
   $("#run-audit").addEventListener("click", runAudit);
 }
 
