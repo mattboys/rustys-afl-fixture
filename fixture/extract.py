@@ -83,7 +83,12 @@ def extract():
                         row[side + "_vic"] = "Victorian" in raw
             locks.append(row)
     restrictions = [
-        dict(home=h, rounds=list(map(int, names(rs))), venue=v, opponents=names(o))
+        dict(
+            home=h,
+            rounds=list(map(int, names(rs))),
+            venue=aliases.get(v, v),
+            opponents=names(o),
+        )
         for h, rs, v, o in rows(limits)
     ]
     quotas = [
@@ -133,7 +138,12 @@ def extract():
         standard_slots=dict(rows(standard)),
         calendar=None,
         policy=dict(
-            a4=None, mcg=None, conditional=None, sharing=None, preferences=None
+            times=None,
+            a4=None,
+            mcg=None,
+            conditional=None,
+            sharing=None,
+            preferences=None,
         ),
         trips={"Gold Coast": "any", "Hawthorn": "VIC", "Melbourne": "VIC"},
     )

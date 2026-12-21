@@ -702,7 +702,7 @@
       "rounds": [
         22
       ],
-      "venue": "MCG",
+      "venue": "Melbourne Cricket Ground",
       "opponents": [
         "Essendon"
       ]
@@ -1819,6 +1819,7 @@
   },
   "calendar": null,
   "policy": {
+    "times": null,
     "a4": null,
     "mcg": null,
     "conditional": null,
