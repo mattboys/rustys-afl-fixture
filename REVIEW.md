@@ -2,7 +2,7 @@
 
 The supplied season has independent contradictions. Resolve them with the fixture owner before generating a schedule.
 
-* **Round 6** (01, 06) requires nine games plus North Melbourne and one of Brisbane/Sydney on bye, or 20 team events. Nine Victorian placeholders/named participants plus North consume all Victorian clubs. Essendon–Melbourne at Adelaide Oval also conflicts with the MCG rule.
+* **Round 6** (01, 06) requires nine games plus North Melbourne and one of Brisbane/Sydney on bye, or 20 team events. Six Victorian placeholders plus Carlton, Collingwood, Essendon and Melbourne already consume all ten Victorian clubs, leaving no room for North’s bye. Essendon–Melbourne at Adelaide Oval also conflicts with the MCG rule.
 * **Locked grounds** (03, 05–07) give St. Kilda the MCG in R3 despite its Docklands-only listing. Confirm any exception explicitly.
 * **Geelong–Essendon** (02, 06) is scheduled at Geelong's direction in R13 and R22, then reversed in R23. This violates A10, A11 and A12.
 * **Double-ups** (03–04) count distinct opponents. GWS lists Sydney twice without a conditional. Tasmania has four distinct opponents and a single TBD cell. Bracket E contains three teams, so each has two bracket-mates. Confirm whether remaining places are free solver choices or supply reciprocal assignments.

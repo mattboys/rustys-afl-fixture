@@ -1,7 +1,9 @@
 import unittest
+
 from fixture.extract import extract
 from fixture.solve import solve
 from fixture.validate import validate
+
 from .test_validate import example
 
 

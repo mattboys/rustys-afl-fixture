@@ -35,20 +35,20 @@ def extract():
     grounds = {}
     aliases = {}
     for code, name, city, hosts in rows(venues):
-        grounds[name] = dict(state=city.split(", ")[1], location=city, code=code)
+        grounds[name] = {"state": city.split(", ")[1], "location": city, "code": code}
         aliases.update(dict.fromkeys(code.split(" / "), name))
     gather_rows = rows(gather.split("## MCG")[0])
     for v, city in gather_rows:
-        grounds.setdefault(v, dict(state="SA", location=city))
+        grounds.setdefault(v, {"state": "SA", "location": city})
     gather = [v for v, city in gather_rows]
     for name, state, primary, secondary in [
         (n, "VIC", p, s) for n, p, s, _ in rows(vic)
     ] + rows(other):
-        teams[name] = dict(
-            state=state,
-            primary=aliases.get(primary, primary),
-            secondary=[aliases.get(s, s.split(" (")[0]) for s in names(secondary)],
-        )
+        teams[name] = {
+            "state": state,
+            "primary": aliases.get(primary, primary),
+            "secondary": [aliases.get(s, s.split(" (")[0]) for s in names(secondary)],
+        }
     for label, pos, team in rows(ladder):
         if label:
             bracket = label[0]
@@ -67,14 +67,14 @@ def extract():
     for section in base.split("### Round ")[1:]:
         r = int(section.split()[0])
         for i, (time, venue, h, a, status) in enumerate(rows(section)):
-            row = dict(
-                id=f"{r}.{i + 1}",
-                round=r,
-                time=time,
-                date=None,
-                venue=None if venue in ("TBD", "—") else aliases.get(venue, venue),
-                status=status if status != "—" else "UNLABELLED",
-            )
+            row = {
+                "id": f"{r}.{i + 1}",
+                "round": r,
+                "time": time,
+                "date": None,
+                "venue": None if venue in ("TBD", "—") else aliases.get(venue, venue),
+                "status": status if status != "—" else "UNLABELLED",
+            }
             for side, raw in (("home", h), ("away", a)):
                 row[side] = raw if raw in teams else None
                 if raw not in teams:
@@ -83,16 +83,16 @@ def extract():
                         row[side + "_vic"] = "Victorian" in raw
             locks.append(row)
     restrictions = [
-        dict(
-            home=h,
-            rounds=list(map(int, names(rs))),
-            venue=aliases.get(v, v),
-            opponents=names(o),
-        )
+        {
+            "home": h,
+            "rounds": list(map(int, names(rs))),
+            "venue": aliases.get(v, v),
+            "opponents": names(o),
+        }
         for h, rs, v, o in rows(limits)
     ]
     quotas = [
-        dict(home=h, venue=v, rounds=list(map(int, rs)), count=n)
+        {"home": h, "venue": v, "rounds": list(map(int, rs)), "count": n}
         for h, v, rs, n in [
             ("Gold Coast", "Marrara Oval", [11, 12, 13, 22], 4),
             ("Gold Coast", "Riverway Stadium", [17, 18], 2),
@@ -103,26 +103,28 @@ def extract():
             ("Collingwood", "Docklands Stadium", [], 2),
         ]
     ]
-    return dict(
-        parameters=params,
-        rules=rules,
-        rounds=27,
-        homes=12,
-        byes_per_team=3,
-        doubles=6,
-        bye_boundary=16,
-        rematch_gap=5,
-        days_off=5,
-        teams=teams,
-        pairs=[p.split(" & ") for p, _ in rows(pairs)],
-        venues=grounds,
-        gather=gather,
-        gather_round=6,
-        quotas=quotas,
-        restrictions=restrictions,
-        locks=locks,
-        patterns={s.split(" (")[0]: rows(s)[0][1:] for s in patterns.split("### ")[1:]},
-        byes={
+    return {
+        "parameters": params,
+        "rules": rules,
+        "rounds": 27,
+        "homes": 12,
+        "byes_per_team": 3,
+        "doubles": 6,
+        "bye_boundary": 16,
+        "rematch_gap": 5,
+        "days_off": 5,
+        "teams": teams,
+        "pairs": [p.split(" & ") for p, _ in rows(pairs)],
+        "venues": grounds,
+        "gather": gather,
+        "gather_round": 6,
+        "quotas": quotas,
+        "restrictions": restrictions,
+        "locks": locks,
+        "patterns": {
+            s.split(" (")[0]: rows(s)[0][1:] for s in patterns.split("### ")[1:]
+        },
+        "byes": {
             "4": ["West Coast"],
             "6": ["North Melbourne"],
             "7": ["Fremantle"],
@@ -133,20 +135,20 @@ def extract():
             "23": ["Fremantle", "West Coast"],
             "26": ["Fremantle", "West Coast"],
         },
-        bye_choices=[dict(round=6, teams=["Brisbane", "Sydney"], count=1)],
-        reported_counts={t: list(map(int, c)) for t, *c in rows(counts)},
-        standard_slots=dict(rows(standard)),
-        calendar=None,
-        policy=dict(
-            times=None,
-            a4=None,
-            mcg=None,
-            conditional=None,
-            sharing=None,
-            preferences=None,
-        ),
-        trips={"Gold Coast": "any", "Hawthorn": "VIC", "Melbourne": "VIC"},
-    )
+        "bye_choices": [{"round": 6, "teams": ["Brisbane", "Sydney"], "count": 1}],
+        "reported_counts": {t: list(map(int, c)) for t, *c in rows(counts)},
+        "standard_slots": dict(rows(standard)),
+        "calendar": None,
+        "policy": {
+            "times": None,
+            "a4": None,
+            "mcg": None,
+            "conditional": None,
+            "sharing": None,
+            "preferences": None,
+        },
+        "trips": {"Gold Coast": "any", "Hawthorn": "VIC", "Melbourne": "VIC"},
+    }
 
 
 if __name__ == "__main__":

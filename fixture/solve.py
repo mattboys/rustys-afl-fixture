@@ -1,9 +1,11 @@
 """Select one legal assignment per active broadcast, then optimise P1 and P2."""
 
 from itertools import permutations
+
 from ortools.sat.python import cp_model
-from .spec import fits, grounds, inspect, vic
+
 from .rules import constraints
+from .spec import fits, grounds, inspect, vic
 from .validate import validate
 
 
@@ -27,14 +29,14 @@ def build(s):
                 options.append(z)
                 games.append(
                     (
-                        dict(
-                            round=r,
-                            date=slot["date"],
-                            time=slot["time"],
-                            home=h,
-                            away=a,
-                            venue=v,
-                        ),
+                        {
+                            "round": r,
+                            "date": slot["date"],
+                            "time": slot["time"],
+                            "home": h,
+                            "away": a,
+                            "venue": v,
+                        },
                         z,
                     )
                 )
@@ -76,11 +78,11 @@ def build(s):
 def solve(s, seconds=60):
     missing, conflicts = inspect(s)
     if missing or conflicts:
-        return dict(
-            status="infeasible" if conflicts else "incomplete",
-            missing=missing,
-            conflicts=conflicts,
-        )
+        return {
+            "status": "infeasible" if conflicts else "incomplete",
+            "missing": missing,
+            "conflicts": conflicts,
+        }
     model, games, bye, objectives = build(s)
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = seconds
@@ -91,19 +93,20 @@ def solve(s, seconds=60):
         model.maximize(objective)
         status = solver.solve(model)
         if status == cp_model.UNKNOWN:
-            return incumbent or dict(status="unknown", reason="Search limit reached")
+            return incumbent or {"status": "unknown", "reason": "Search limit reached"}
         if status == cp_model.INFEASIBLE and not incumbent:
-            return dict(
-                status="infeasible", conflicts=["CP-SAT proved no valid assignment"]
-            )
+            return {
+                "status": "infeasible",
+                "conflicts": ["CP-SAT proved no valid assignment"],
+            }
         if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             raise RuntimeError(solver.response_stats())
-        candidate = dict(
-            matches=[g for g, z in games if solver.value(z)],
-            byes=[
-                dict(round=r, team=t) for (t, r), z in bye.items() if solver.value(z)
+        candidate = {
+            "matches": [g for g, z in games if solver.value(z)],
+            "byes": [
+                {"round": r, "team": t} for (t, r), z in bye.items() if solver.value(z)
             ],
-        )
+        }
         report = validate(s, candidate)
         if report["status"] != "feasible":
             raise RuntimeError(f"Export failed validation: {report}")

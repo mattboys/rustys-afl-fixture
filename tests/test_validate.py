@@ -3,67 +3,67 @@ import unittest
 from pathlib import Path
 
 from fixture.extract import extract
-from fixture.spec import grounds, MCG, DS
+from fixture.spec import DS, MCG, grounds
 from fixture.validate import validate
 
 
 def game(r, h, a, v=MCG, d=None, time=None):
-    return dict(round=r, home=h, away=a, venue=v, date=d, time=time)
+    return {"round": r, "home": h, "away": a, "venue": v, "date": d, "time": time}
 
 
 def example():
     """Four fictional clubs, one double-up each and a shared midseason bye."""
     teams = {
-        t: dict(
-            state="SA",
-            primary=t,
-            secondary=[],
-            regular=[o],
-            assigned=[],
-            conditional=[],
-        )
+        t: {
+            "state": "SA",
+            "primary": t,
+            "secondary": [],
+            "regular": [o],
+            "assigned": [],
+            "conditional": [],
+        }
         for t, o in zip("ABCD", "BADC")
     }
     slots = [
-        dict(round=r, date=f"2025-02-{d:02}", time="Sat 1:40pm")
+        {"round": r, "date": f"2025-02-{d:02}", "time": "Sat 1:40pm"}
         for r, d in [(1, 1), (2, 8), (4, 15), (5, 22)]
         for _ in range(2)
     ]
-    s = dict(
-        rounds=5,
-        homes=2,
-        byes_per_team=1,
-        bye_boundary=3,
-        doubles=1,
-        rematch_gap=4,
-        days_off=5,
-        teams=teams,
-        venues={t: dict(state="SA") for t in teams},
-        pairs=[["A", "B"], ["C", "D"]],
-        gather=[],
-        gather_round=None,
-        quotas=[],
-        restrictions=[],
-        locks=[],
-        patterns={},
-        byes={},
-        bye_choices=[],
-        trips={},
-        calendar=slots,
-        policy=dict(
-            a4="opponent",
-            mcg="both",
-            conditional="listed",
-            sharing="strict",
-            preferences="adjacent-counts",
-            times="fixed",
-        ),
-    )
+    s = {
+        "rounds": 5,
+        "homes": 2,
+        "byes_per_team": 1,
+        "bye_boundary": 3,
+        "doubles": 1,
+        "rematch_gap": 4,
+        "days_off": 5,
+        "teams": teams,
+        "venues": {t: {"state": "SA"} for t in teams},
+        "pairs": [["A", "B"], ["C", "D"]],
+        "gather": [],
+        "gather_round": None,
+        "quotas": [],
+        "restrictions": [],
+        "locks": [],
+        "patterns": {},
+        "byes": {},
+        "bye_choices": [],
+        "trips": {},
+        "calendar": slots,
+        "policy": {
+            "a4": "opponent",
+            "mcg": "both",
+            "conditional": "listed",
+            "sharing": "strict",
+            "preferences": "adjacent-counts",
+            "times": "fixed",
+        },
+    }
     matches = [
         dict(slot, home=h, away=a, venue=h)
         for slot, (h, a) in zip(slots, ["AB", "CD", "AC", "BD", "DA", "CB", "BA", "DC"])
     ]
-    return s, dict(matches=matches, byes=[dict(team=t, round=3) for t in teams])
+    return s, {"matches": matches, "byes": [{"team": t, "round": 3} for t in teams]}
 
 
 class TestValidation(unittest.TestCase):
@@ -72,7 +72,8 @@ class TestValidation(unittest.TestCase):
 
     def rules(self, games, byes=()):
         result = validate(
-            self.s, dict(matches=games, byes=[dict(round=r, team=t) for r, t in byes])
+            self.s,
+            {"matches": games, "byes": [{"round": r, "team": t} for r, t in byes]},
         )
         return {e["rule"] for e in result["errors"]}
 
@@ -88,7 +89,9 @@ class TestValidation(unittest.TestCase):
     def test_inputs(self):
         s, c = example()
         self.assertEqual(validate(s, c)["status"], "feasible")
-        self.assertEqual(validate(s, dict(matches=[], byes=[]))["status"], "incomplete")
+        self.assertEqual(
+            validate(s, {"matches": [], "byes": []})["status"], "incomplete"
+        )
         self.assertIn("INPUT", self.rules([None, {}, game(1, "Sydney", "Sydney")]))
         self.assertIn("GRID", self.rules([], [(1, "Sydney")] * 2))
 
@@ -209,3 +212,29 @@ class TestValidation(unittest.TestCase):
         )
         self.assertIn("PATTERN", self.rules([game(1, "Fremantle", "Adelaide")]))
         self.assertIn("BYE", self.rules([game(9, "Essendon", "Adelaide")]))
+
+    def test_incomplete_broadcast(self):
+        s, c = example()
+        s["locks"] = [dict(c["matches"][0], status="LOCKED", id="1.1")]
+        s["calendar"][0]["lock"] = "1.1"
+        for key in ("date", "time", "venue"):
+            del c["matches"][0][key]
+        self.assertEqual(validate(s, c)["status"], "incomplete")
+
+    def test_broadcast_multiplicity(self):
+        s, c = example()
+        s["calendar"][1]["time"] = "Sat 4:40pm"
+        self.assertIn("SLOT", {e["rule"] for e in validate(s, c)["errors"]})
+
+    def test_tour_boundary_and_bye_choice(self):
+        s, c = example()
+        s["bye_choices"] = [{"round": 3, "teams": ["A", "B"], "count": 1}]
+        self.assertIn("BYE", {e["rule"] for e in validate(s, c)["errors"]})
+        games = [game(r, "Hawthorn", "Adelaide") for r in range(1, 28)]
+        byes = [
+            (r, t)
+            for r in range(1, 28)
+            for t in self.s["teams"]
+            if t not in {"Hawthorn", "Adelaide"}
+        ]
+        self.assertIn("TRIP", self.rules(games, byes))

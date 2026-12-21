@@ -25,12 +25,12 @@ def main():
         else:
             candidate = json.loads(args.candidate.read_text())
             report = validate(spec, candidate)
-            result = dict(status=report["status"], validation=report)
+            result = {"status": report["status"], "validation": report}
             if isinstance(candidate, dict):
                 for key in ("matches", "byes"):
                     result[key] = candidate.get(key, [])
     except (ValueError, KeyError, TypeError, AttributeError, IndexError, OSError) as e:
-        result = dict(status="invalid", reason=str(e))
+        result = {"status": "invalid", "reason": str(e)}
     print(json.dumps(result, indent=2))
     return {
         "feasible": 0,

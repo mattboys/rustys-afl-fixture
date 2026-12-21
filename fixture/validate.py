@@ -1,8 +1,9 @@
 """Validate complete schedules or report known failures in partial ones."""
 
 from collections import Counter
-from .spec import day, fits, grounds, inspect
+
 from .rules import constraints
+from .spec import day, fits, grounds, inspect
 
 
 def distinct_matches(rows, games, accepts):
@@ -27,7 +28,7 @@ def validate(s, candidate):
     errors = []
 
     def fail(rule, message):
-        errors.append(dict(rule=rule, message=message))
+        errors.append({"rule": rule, "message": message})
 
     teams = s["teams"]
     bye = {(t, r): 0 for t in teams for r in range(1, s["rounds"] + 1)}
@@ -96,7 +97,10 @@ def validate(s, candidate):
 
     def check(rule, label, value, lo, hi):
         if (hi is not None and value > hi) or (
-            lo is not None and value < lo and complete
+            lo is not None
+            and value < lo
+            and complete
+            and not (rule == "QUOTA" and any(not g["venue"] for g in games))
         ):
             fail(
                 rule,
@@ -104,6 +108,14 @@ def validate(s, candidate):
             )
 
     constraints(s, [(g, 1) for g in games], bye, check)
+    if not complete:
+        for t in teams:
+            resting = [r for team, r in bye if t == team and bye[t, r]]
+            if len(resting) == s["byes_per_team"] and resting:
+                if min(resting) > s["bye_boundary"]:
+                    fail("A8", f"{t} first bye R{min(resting)}")
+                if max(resting) < s["bye_boundary"]:
+                    fail("A9", f"{t} last bye R{max(resting)}")
     for t, pattern in s["patterns"].items():
         for r, side in enumerate(pattern, 1):
             if (
@@ -129,8 +141,8 @@ def validate(s, candidate):
         if g["round"] != x["round"] or not fits(s, x, g["home"], g["away"], g["venue"]):
             return False
         return x["status"] == "NOT LOCKED" or (
-            g.get("time") == x["time"]
-            and (not x.get("date") or g.get("date") == x["date"])
+            (not g.get("time") or g["time"] == x["time"])
+            and (not x.get("date") or not g.get("date") or g["date"] == x["date"])
         )
 
     for x in distinct_matches(s["locks"], games, accepts):
@@ -141,21 +153,21 @@ def validate(s, candidate):
     if s["calendar"] and not any("calendar" in m for m in missing) and not conflicts:
 
         def slot_accepts(g, slot):
-            return all(g.get(k) == slot[k] for k in ("round", "time", "date")) and (
-                not slot.get("lock") or accepts(locks[slot["lock"]], g)
-            )
+            return all(
+                not g.get(k) or g[k] == slot[k] for k in ("round", "time", "date")
+            ) and (not slot.get("lock") or accepts(locks[slot["lock"]], g))
 
         for g in distinct_matches(games, s["calendar"], slot_accepts):
             fail("SLOT", f"R{g['round']} {g['home']} has no matching active broadcast")
-    return dict(
-        status="invalid"
+    return {
+        "status": "invalid"
         if errors
         else "infeasible"
         if conflicts
         else "incomplete"
         if missing
         else "feasible",
-        errors=errors,
-        missing=missing,
-        conflicts=conflicts,
-    )
+        "errors": errors,
+        "missing": missing,
+        "conflicts": conflicts,
+    }

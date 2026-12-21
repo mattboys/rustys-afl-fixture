@@ -2,7 +2,8 @@
 
 from collections import defaultdict
 from itertools import combinations
-from .spec import day, vic, required, DS, MCG, WA
+
+from .spec import DS, MCG, WA, day, required, vic
 
 
 def constraints(s, games, bye, check):
@@ -40,7 +41,11 @@ def constraints(s, games, bye, check):
             for t in (h, a):
                 travel[t, r].append(z)
         policy = s["policy"]["a4"]
-        if outside if policy == "location" else not vic(s, h):
+        # Until resolved, report only trips common to both interpretations.
+        qualifies = {"location": outside, "opponent": not vic(s, h)}.get(
+            policy, outside and not vic(s, h)
+        )
+        if qualifies:
             trips[a, r].append(z)
         if r == s["gather_round"]:
             trips[h, r].append(z)
@@ -49,6 +54,8 @@ def constraints(s, games, bye, check):
             dates[a, d].append(z)
             if v:
                 uses[v, d].append(z)
+            if not v:
+                continue
             primary = teams[h]["primary"]
             if primary == DS and not (
                 v == MCG and (teams[a]["primary"] == MCG or not vic(s, a))
@@ -60,7 +67,7 @@ def constraints(s, games, bye, check):
                     sharing[d, "restricted"].append(z)
     for key, z in uses.items():
         check("A14", str(key), sum(z), None, 1)
-    for d in {d for d, k in sharing}:
+    for d in sorted({d for d, k in sharing}):
         check("SHARING", f"{d} Docklands hosts", sum(sharing[d, DS]), None, 1)
         n = len(teams)
         check(
@@ -151,7 +158,7 @@ def constraints(s, games, bye, check):
         if t in s["trips"]:
             for r, j in ((10, 9), (14, 15)):
 
-                def eligible(i):
+                def eligible(i, t=t):
                     return sum(local[t, i]) if s["trips"][t] == "VIC" else A[t, i]
 
                 if t == "Gold Coast" and r == 10:

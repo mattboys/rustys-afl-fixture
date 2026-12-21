@@ -1,8 +1,9 @@
 """Shared domain predicates and input readiness checks."""
 
+import itertools
+import re
 from collections import Counter, defaultdict
 from datetime import date
-import re
 
 MCG = "Melbourne Cricket Ground"
 DS = "Docklands Stadium"
@@ -67,7 +68,7 @@ def fits(s, x, h, a, v):
             return False
         if side + "_vic" in x and x[side + "_vic"] != vic(s, t):
             return False
-    return x["status"] == "NOT LOCKED" or not x["venue"] or x["venue"] == v
+    return x["status"] == "NOT LOCKED" or not x["venue"] or v is None or x["venue"] == v
 
 
 def inspect(s):
@@ -97,9 +98,9 @@ def inspect(s):
         events.sort()
         if len(events) > 2:
             conflicts.append(f"A10 {pair} scheduled {len(events)} times")
-        if len(set(h for r, h in events)) < len(events):
+        if len({h for r, h in events}) < len(events):
             conflicts.append(f"A12 repeated host for {pair}")
-        for (r, _), (j, _) in zip(events, events[1:]):
+        for (r, _), (j, _) in itertools.pairwise(events):
             if j - r < s["rematch_gap"]:
                 conflicts.append(f"A11 {pair} R{r} and R{j}")
     for r, rows in locks.items():
@@ -108,6 +109,13 @@ def inspect(s):
         )
         if 2 * len(rows) + b > len(teams):
             conflicts.append(f"GRID R{r} requires {len(rows)} games and {b} byes")
+        vic_needed = sum(
+            (vic(s, x[k]) if x[k] else x.get(k + "_vic", False))
+            for x in rows
+            for k in ("home", "away")
+        ) + sum(vic(s, t) for t in s["byes"].get(str(r), []))
+        if vic_needed > sum(vic(s, t) for t in teams):
+            conflicts.append(f"GRID R{r} requires {vic_needed} Victorian clubs")
     calendar = s["calendar"]
     if not calendar:
         missing.append("calendar")
@@ -135,9 +143,14 @@ def inspect(s):
             key = slot.get("lock")
             if key:
                 ids[key] += 1
-                if key not in fixed or (r, time) != (
-                    fixed[key]["round"],
-                    fixed[key]["time"],
+                if (
+                    key not in fixed
+                    or fixed[key].get("date") not in (None, slot["date"])
+                    or (r, time)
+                    != (
+                        fixed[key]["round"],
+                        fixed[key]["time"],
+                    )
                 ):
                     conflicts.append(f"SLOT {i} contradicts lock {key}")
         if ids != Counter(fixed.keys()):
