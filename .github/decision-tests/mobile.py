@@ -24,7 +24,7 @@ with sync_playwright() as p:
     assert t.evaluate("document.documentElement.scrollWidth") == 360
     t.click('[href="./?topic=gather"]')
     assert "Round 6" in t.inner_text("h1")
-    assert "aren’t connected" in t.inner_text("#access")
+    assert t.locator("#login input[type=email]").is_visible()
     t.goto(root + "#blockers")
     assert t.locator("#solver-gaps .discuss").count() == 12
     t.click('[data-view="rules"]')
