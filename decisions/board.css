@@ -262,3 +262,30 @@ details summary small {
     flex: 0 1 auto;
   }
 }
+.review {
+  display: block;
+  width: 100%;
+  margin: 16px 0;
+}
+.choice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.choice input {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  accent-color: var(--green);
+  margin: 0;
+  flex-shrink: 0;
+}
+#manual textarea {
+  min-height: 180px;
+}
+#link {
+  font-size: 14px;
+}

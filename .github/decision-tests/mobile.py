@@ -1,131 +1,85 @@
-from playwright.sync_api import sync_playwright
-from urllib.parse import parse_qs, urlsplit
-import json
+"""Run with the repository root served on 127.0.0.1:8000 (or set FIXTURE_URL)."""
 
+import os
+from playwright.sync_api import sync_playwright
+
+root = os.getenv("FIXTURE_URL", "http://127.0.0.1:8000/")
+base = root + "decisions/"
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/chromium")
-    root = "http://127.0.0.1:8000/"
-    base = root + "decisions/"
+    t = b.new_page(viewport={"width": 360, "height": 800})
+    t.set_default_timeout(6000)
     errors = []
-
-    def mobile():
-        t = b.new_page(viewport={"width": 360, "height": 800})
-        t.set_default_timeout(5000)
-        t.on("pageerror", lambda e: errors.append(str(e)))
-        t.route("https://fonts.**", lambda r: r.abort())
-        return t
-
-    t = mobile()
-    t.goto(root)
-    t.click(".decision-nav")
+    calls = []
+    t.on("pageerror", lambda e: errors.append(str(e)))
+    t.on("request", lambda r: calls.append((r.method, r.url)))
+    t.context.grant_permissions(["clipboard-read", "clipboard-write"])
+    t.add_init_script(
+        """Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.shared=data.text}})"""
+    )
+    t.goto(base)
     t.wait_for_selector(".item")
-    print(t.locator(".item").count(), "topics")
     assert t.locator(".item").count() == 95
-    assert t.evaluate("document.documentElement.scrollWidth") == 360
+    t.fill("#search", "Gather Round byes")
     t.click('[href="./?topic=gather"]')
-    assert "Round 6" in t.inner_text("h1")
-    assert t.locator("#login input[type=email]").is_visible()
+    t.wait_for_selector("#body")
+    assert t.is_disabled("#share")
+    t.fill("#body", "First private note <b>test</b>")
+    t.fill("#name", "Rusty")
+    t.reload()
+    assert t.input_value("#name") == "Rusty"
+    assert "First private" in t.input_value("#body")
+    t.click("#link")
+    t.wait_for_selector("#message:not(:empty)")
+    assert t.evaluate("navigator.clipboard.readText()") == base + "?topic=gather"
+    t.click("#share")
+    shared = t.evaluate("window.shared")
+    assert all(
+        x in shared
+        for x in ["Rusty", "Round 6", "First private", base + "?topic=gather"]
+    )
+    t.goto(base + "?topic=geelong")
+    t.fill("#body", "Second note")
+    t.click("#drafts")
+    assert t.locator(".choice").count() == 2
+    assert t.locator(".fact b").count() == 0
+    assert t.evaluate("document.documentElement.scrollWidth") == 360
+    t.click("#share")
+    assert "Second note" in t.evaluate(
+        "window.shared"
+    ) and "First private" in t.evaluate("window.shared")
+    t.uncheck('[value="gather"]')
+    t.click("#copy")
+    t.wait_for_selector("#message:not(:empty)")
+    copied = t.evaluate("navigator.clipboard.readText()")
+    assert "Second note" in copied and "First private" not in copied
+    t.once("dialog", lambda dialog: dialog.accept())
+    t.click("#clear")
+    t.wait_for_selector('#drafts:text("Drafts (1)")')
+    assert t.locator(".choice").count() == 1
+    t.add_init_script("""delete navigator.share;
+    Object.defineProperty(navigator,'clipboard',{value:null});
+    Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}})""")
+    t.goto(base + "?topic=round-6")
+    t.fill("#body", "Offline draft")
+    assert "unavailable" in t.inner_text("#saved")
+    assert t.locator("#share").count() == 0
+    t.click("#copy")
+    assert "Offline draft" in t.input_value("#manual textarea")
+    assert not errors, errors
+    assert all(
+        m == "GET" and u.startswith(root) and "private" not in u for m, u in calls
+    ), calls
+    print(
+        "95 topics, local drafts, link privacy, sharing, batch selection, clearing and fallback passed"
+    )
+    t.route("https://fonts.**", lambda r: r.abort())
     t.goto(root + "#blockers")
+    t.wait_for_selector("#solver-gaps .discuss")
     assert t.locator("#solver-gaps .discuss").count() == 12
     t.click('[data-view="rules"]')
     assert t.locator(".rule-row .discuss").count() == 16
-    assert t.evaluate("document.documentElement.scrollWidth") == 360
-    print("Public navigation OK")
-    history = []
-    otp = []
-
-    def handler(route):
-        r = route.request
-        if r.method == "OPTIONS":
-            route.fulfill(
-                status=200,
-                headers={
-                    "Access-Control-Allow-Origin": "*",
-                    "Access-Control-Allow-Headers": "*",
-                    "Access-Control-Allow-Methods": "POST",
-                },
-            )
-            return
-        who = r.headers.get("authorization", "").replace("Bearer ", "")
-        data = r.post_data_json
-        if "/otp?" in r.url:
-            otp.append((data, parse_qs(urlsplit(r.url).query)["redirect_to"][0]))
-            response = {}
-        elif r.url.endswith("fixture_board"):
-            response = {"events": history, "name": who}
-        elif r.url.endswith("fixture_recipient"):
-            response = "rusty@example.invalid"
-        else:
-            history.append(
-                dict(
-                    topic=data["p_topic"],
-                    action=data["p_action"],
-                    body=next(
-                        e["body"] for e in reversed(history) if e["action"] == "propose"
-                    )
-                    if data["p_action"] == "agree"
-                    else data["p_body"],
-                    author=who,
-                    id=len(history) + 1,
-                    created_at="2026-03-01",
-                )
-            )
-            response = None
-        route.fulfill(
-            status=200,
-            content_type="application/json",
-            body=json.dumps(response),
-            headers={"Access-Control-Allow-Origin": "*"},
-        )
-
-    def member(who):
-        t = mobile()
-        t.route(
-            "**/config.js",
-            lambda r: r.fulfill(
-                content_type="text/javascript",
-                body='export const project="https://mock.supabase.co",publishableKey="sb_publishable_test";',
-            ),
-        )
-        t.route("https://mock.supabase.co/**", handler)
-        t.goto(base + "?topic=gather#access_token=" + who)
-        t.wait_for_selector("#reply")
-        assert "#" not in t.url
-        return t
-
-    matt = member("Matt")
-    matt.click("#invite")
-    matt.get_by_text("Sign-in email requested", exact=False).wait_for()
-    assert otp == [
-        (
-            {"email": "rusty@example.invalid", "create_user": False},
-            base + "?topic=gather",
-        )
-    ]
-    matt.select_option("#action", "propose")
-    matt.fill("#body", "A <b>change</b>")
-    matt.click("#submit")
-    matt.wait_for_selector(".decision")
-    assert not matt.locator("#agree").count()
-    rusty = member("Rusty")
-    assert not rusty.locator("#invite").count()
-    rusty.fill("#body", "That works")
-    rusty.click("#submit")
-    rusty.get_by_text("That works").wait_for()
-    rusty.click("#agree")
-    rusty.get_by_text("Agreed change", exact=True).wait_for()
-    matt.reload()
-    matt.get_by_text("Agreed change", exact=True).wait_for()
-    assert matt.evaluate("document.documentElement.scrollWidth") == 360
-    matt.click('nav a[href="./"]')
-    matt.context.grant_permissions(["clipboard-read", "clipboard-write"])
-    matt.click('[data-copy="agreed"]')
-    matt.get_by_text("Copied. Paste", exact=False).wait_for()
-    assert "A <b>change</b>" in matt.evaluate("navigator.clipboard.readText()")
-    with matt.expect_download() as file:
-        matt.click('[data-export="agreed"]')
-    data = json.load(open(file.value.path()))
-    assert data["items"][0]["events"][0]["body"] == "A <b>change</b>"
-    assert len(data["items"]) == 1
+    t.click(".decision-nav")
+    t.wait_for_selector(".item")
     assert not errors, errors
-    print("Simulated Matt / Rusty invite, proposal, reply, approval and export OK")
+    print("Dashboard links passed")

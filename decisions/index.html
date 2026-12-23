@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#132f29" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>Decisions · Fixture Lab</title>
     <link rel="stylesheet" href="board.css" />
@@ -17,16 +17,18 @@
     <header>
       <nav>
         <a href="../">← Fixture Lab</a><a href="./">Decisions</a
-        ><span id="identity"></span>
+        ><a id="drafts" href="./?drafts">Drafts</a>
       </nav>
     </header>
     <main>
       <div id="message" role="status"></div>
       <div id="content">Loading questions…</div>
-      <section id="access"></section>
+      <section id="manual" hidden>
+        <label>Copy this text manually<textarea readonly></textarea></label>
+      </section>
       <footer>
-        Only Matt and Rusty can read the discussion. Questions and fixture facts
-        are public.
+        Drafts stay in this browser. Anyone using the same browser profile can
+        see them. Clearing site data removes them.
       </footer>
     </main>
   </body>

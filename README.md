@@ -14,9 +14,13 @@ Then open <http://localhost:8000>.
 
 ## Decision room
 
-Open [the mobile decision room](https://mattboys.github.io/rustys-afl-fixture/decisions/) or read [Matt's setup guide](decisions/SETUP.md). Questions are public. Discussions use Supabase with two authorised accounts. Never commit private exports or credentials.
+Open [the mobile Decision Room](https://mattboys.github.io/rustys-afl-fixture/decisions/). Choose a question and use **Copy page link** to send it to a friend. Anyone with the link can read the public question. No account or database setup is required.
 
-For local checks, serve the site on port 8000. Run `python3 .github/decision-tests/mobile.py` with Playwright and Chromium installed. The test mocks email and database requests. To exercise the SQL permissions in an isolated PostgreSQL instance, install `@electric-sql/pglite` outside the checkout, copy `.github/decision-tests/access.mjs` alongside that installation and run the copy with Node from the repository root.
+Write feedback and optionally add your name. Use **Share feedback** on supported devices or **Copy feedback** and paste it into a message. **Drafts** lets you review, select, share and clear several notes. Each message includes the question and a link. Nothing is sent automatically. Drafts stay in this browser profile until cleared, and anyone using it can read them. If storage is blocked, copy the note before leaving the page.
+
+Paste feedback into Codex for review. Record only approved public decisions in `decisions/history.json` in chronological order. Each entry has a stable `topic` ID from the question URL, an ISO `date`, a `status` and a short `summary`. Entries appear on the relevant question after deployment. Keep personal comments out of Git.
+
+To test locally, serve the site on port 8000 and run `python3 .github/decision-tests/mobile.py` with Playwright and Chromium installed. The test simulates the phone share sheet.
 
 ## Publish with GitHub Pages
 
