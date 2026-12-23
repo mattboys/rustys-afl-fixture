@@ -77,9 +77,35 @@ with sync_playwright() as p:
     t.goto(root + "#blockers")
     t.wait_for_selector("#solver-gaps .discuss")
     assert t.locator("#solver-gaps .discuss").count() == 12
+    t.click(".menu-button")
     t.click('[data-view="rules"]')
+    assert t.is_hidden(".primary-nav")
     assert t.locator(".rule-row .discuss").count() == 16
+    t.click(".menu-button")
     t.click(".decision-nav")
     t.wait_for_selector(".item")
     assert not errors, errors
-    print("Dashboard links passed")
+    t.click(".menu-button")
+    t.click('[data-view="fixture"]')
+    t.wait_for_selector("#round-content table")
+    t.click('[data-round="19"]')
+    assert t.inner_text("#round-status") == "SOURCE GAP"
+    t.click('[data-round="6"]')
+    assert t.locator("#round-content tbody tr").count() == 9
+    for width in (320, 390, 768, 1024, 1366):
+        t.set_viewport_size({"width": width, "height": 800})
+        for tab in t.locator(".nav-link").all():
+            if width <= 760:
+                t.click(".menu-button")
+            view = tab.get_attribute("data-view")
+            tab.click()
+            if view == "decisions":
+                t.wait_for_selector("#groups")
+            assert t.locator(".nav-link[aria-current=page]").count() == 1
+            assert t.evaluate("document.documentElement.scrollWidth <= innerWidth"), (
+                width,
+                t.url,
+            )
+        t.goto(root)
+    assert not errors, errors
+    print("Dashboard navigation and responsive widths passed")

@@ -4,32 +4,32 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#132f29" />
+    <meta name="theme-color" content="#17221e" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>Decisions · Fixture Lab</title>
+    <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="board.css" />
+    <script defer src="../layout.js"></script>
     <script type="module" src="board.js"></script>
   </head>
-  <body>
-    <header>
-      <nav>
-        <a href="../">← Fixture Lab</a><a href="./">Decisions</a
-        ><a id="drafts" href="./?drafts">Drafts</a>
-      </nav>
-    </header>
-    <main>
-      <div id="message" role="status"></div>
-      <div id="content">Loading questions…</div>
-      <section id="manual" hidden>
-        <label>Copy this text manually<textarea readonly></textarea></label>
-      </section>
-      <footer>
-        Drafts stay in this browser. Anyone using the same browser profile can
-        see them. Clearing site data removes them.
-      </footer>
-    </main>
+  <body class="decisions">
+    <div class="app-shell">
+      <main class="main-content">
+        <div class="view active-view">
+          <div id="message" role="status"></div>
+          <div id="content">Loading questions…</div>
+          <section id="manual" hidden>
+            <label>Copy this text manually<textarea readonly></textarea></label>
+          </section>
+          <footer>
+            Drafts stay in this browser. Anyone using the same browser profile
+            can see them. Clearing site data removes them.
+          </footer>
+        </div>
+      </main>
+    </div>
   </body>
 </html>

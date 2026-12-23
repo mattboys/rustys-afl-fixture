@@ -216,14 +216,21 @@ function renderMarkdown(markdown) {
   return output.join("\n");
 }
 
-function navigate(viewName) {
-  const target = $(`#view-${viewName}`);
+function navigate(viewName, push = true) {
+  const target = document.getElementById("view-" + viewName);
   if (!target) return;
+  if (push && location.hash !== "#" + viewName) history.pushState(null, "", "#" + viewName);
   $$(".view").forEach(view => view.classList.toggle("active-view", view === target));
-  $$(".nav-link").forEach(button => button.classList.toggle("active", button.dataset.view === viewName));
-  const navItem = $(`.nav-link[data-view="${viewName}"]`);
-  $("#crumb-current").textContent = navItem?.textContent.trim().replace(/^\d+\s*/, "").toUpperCase() || "OVERVIEW";
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  $$(".nav-link").forEach(link => {
+    const active = link.dataset.view === viewName;
+    link.classList.toggle("active", active);
+    if (active) {
+      link.setAttribute("aria-current", "page");
+      $("#crumb-current").textContent = link.dataset.title.toUpperCase();
+      document.title = link.dataset.title + " · Fixture Lab";
+    } else link.removeAttribute("aria-current");
+  });
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function renderDocIndex() {
@@ -287,10 +294,20 @@ function chips(names, type) {
   return `<div class="opponent-list">${names.map(name => name === "TBD" ? `<span class="unresolved-chip">TBD / unresolved</span>` : `<span class="opponent-chip ${type}">${escapeHTML(name)}</span>`).join("") || `<span class="unresolved-chip">—</span>`}</div>`;
 }
 
+// Keep narrow layouts in sync with the visible table headings.
+function labelRows(table) {
+  if (!table) return;
+  const headings = Array.from(table.tHead.rows[0].cells, th => th.firstChild.textContent.trim());
+  for (const row of table.tBodies[0].rows) {
+    for (const cell of row.cells) cell.dataset.label = headings[cell.cellIndex];
+  }
+}
+
 function renderMatchups() {
   const query = $("#matchup-search").value.trim().toLowerCase();
   const shown = MATCHUPS.filter(row => `${row.team} ${row.regular.join(" ")} ${row.assigned.join(" ")} ${row.conditional.join(" ")}`.toLowerCase().includes(query));
   $("#matchup-body").innerHTML = shown.map(row => `<tr><td>${escapeHTML(row.team)}</td><td>${chips(row.regular, "regular")}</td><td>${chips(row.assigned, "assigned")}</td><td>${chips(row.conditional.length ? row.conditional : ["—"], "conditional")}</td></tr>`).join("") || `<tr><td colspan="4">No match-ups found.</td></tr>`;
+  labelRows($("#matchup-body").closest("table"));
 }
 
 function renderVenues() {
@@ -298,6 +315,7 @@ function renderVenues() {
   const shown = VENUES.filter(venue => `${venue.name} ${venue.short} ${venue.location} ${venue.homes} ${venue.kind}`.toLowerCase().includes(query));
   $("#venue-count").textContent = `${shown.length} OF ${VENUES.length} GROUNDS`;
   $("#venue-body").innerHTML = shown.map(venue => `<tr><td>${escapeHTML(venue.name)}${venue.short ? ` <small>${escapeHTML(venue.short)}</small>` : ""}</td><td>${escapeHTML(venue.location)}</td><td>${escapeHTML(venue.homes)}</td><td><span class="venue-kind ${venue.kind === "Gather Round" ? "neutral" : ""}">${escapeHTML(venue.kind.toUpperCase())}</span></td></tr>`).join("") || `<tr><td colspan="4">No grounds found.</td></tr>`;
+  labelRows($("#venue-body").closest("table"));
 }
 
 function renderVenueExtras() {
@@ -346,7 +364,7 @@ async function loadFixtureDoc() {
     }
     save();
     $("#base-document").innerHTML = `<div class="markdown-body">${renderMarkdown(text)}</div>`;
-    renderRound(1);
+    renderRound(Number($(".round-button.selected")?.dataset.round || 1));
   } catch (error) {
     $("#round-content").innerHTML = `<div class="source-error">Could not load the base fixture document: ${escapeHTML(error.message)}</div>`;
   }
@@ -355,12 +373,19 @@ async function loadFixtureDoc() {
 function renderRound(round) {
   const text = fixtureSections.get(round);
   $("#selected-round-label").textContent = `ROUND ${round.toString().padStart(2, "0")}`;
-  $$(".round-button").forEach(button => button.classList.toggle("selected", Number(button.dataset.round) === round));
+  $$(".round-button").forEach(button => {
+    const selected = Number(button.dataset.round) === round;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
   const content = $("#round-content");
   if (text) {
     $("#round-status").textContent = "DOCUMENTED";
     $("#round-status").className = "status-chip status-known";
-    content.innerHTML = `<div class="markdown-body round-markdown">${renderMarkdown(text)}</div>`;
+    // The picker already labels the round. Keep any special title such as Gather Round.
+    const body = text.replace(/^### Round \d+(?: — (.*))?$/m, (_, title) => title ? "### " + title : "");
+    content.innerHTML = `<div class="markdown-body round-markdown">${renderMarkdown(body)}</div>`;
+    labelRows(content.querySelector("table"));
   } else {
     const isGap = [19, 20, 21, 25, 27].includes(round);
     $("#round-status").textContent = isGap ? "SOURCE GAP" : "NO ROUND SECTION";
@@ -714,8 +739,11 @@ function globalSearch() {
 }
 
 function bindEvents() {
-  $$(".nav-link").forEach(button => button.addEventListener("click", () => navigate(button.dataset.view)));
-  $$('[data-view-link="overview"]').forEach(link => link.addEventListener("click", event => { event.preventDefault(); navigate("overview"); }));
+  $$(".nav-link[href^='#']").forEach(link => link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(link.dataset.view);
+  }));
   $$('[data-go]').forEach(button => button.addEventListener("click", () => navigate(button.dataset.go)));
   $$("[data-open-doc]").forEach(link => link.addEventListener("click", event => {
     event.preventDefault(); navigate("source");
@@ -766,9 +794,15 @@ function init() {
 }
 
 init();
-function openBlockers() {
-  navigate("solver");
-  setSolverTab("gaps");
+function showRoute() {
+  if (location.hash === "#blockers") {
+    navigate("solver", false);
+    setSolverTab("gaps");
+  } else navigate(location.hash.slice(1) || "overview", false);
 }
-$("[data-blockers]").addEventListener("click", openBlockers);
-if (location.hash === "#blockers") openBlockers();
+$("[data-blockers]").addEventListener("click", () => {
+  history.pushState(null, "", "#blockers");
+  showRoute();
+});
+window.addEventListener("popstate", showRoute);
+showRoute();
